@@ -1,9 +1,13 @@
-import heroImage from "../assets/raivan-hero-v4.jpg";
-import heroSmallImage from "../assets/raivan-hero-v4-small.jpg";
-import heritageSmallImage from "../assets/raivan-firm-v4-small.jpg";
+import shoulder from "../assets/raivan-shoulder-v5.jpg";
+import shoulderSmall from "../assets/raivan-shoulder-v5-small.jpg";
+import aerial from "../assets/raivan-aerial-v5.jpg";
+import aerialSmall from "../assets/raivan-aerial-v5-small.jpg";
+import planning from "../assets/raivan-planning-v5.jpg";
+import planningSmall from "../assets/raivan-planning-v5-small.jpg";
+import drawing from "../assets/raivan-drawing-v6.jpg";
+import drawingSmall from "../assets/raivan-drawing-v6-small.jpg";
 import privateImage from "../assets/private.webp";
 import enterpriseImage from "../assets/enterprise.webp";
-import heritageImage from "../assets/raivan-firm-v4.jpg";
 
 // Working approved copy from BRIEF.md. Keep wording and punctuation verbatim.
 export const copy = {
@@ -55,13 +59,17 @@ export const copy = {
 } as const;
 
 export const images = {
-  hero: heroImage,
-  heroSmall: heroSmallImage,
   private: privateImage,
   enterprise: enterpriseImage,
-  heritage: heritageImage,
-  heritageSmall: heritageSmallImage,
 };
+
+// Separate local masters keep each crop and feather independent.
+export const artwork = {
+  shoulder: { src: shoulder, small: shoulderSmall, width: 1122, height: 1402, smallWidth: 600 },
+  aerial: { src: aerial, small: aerialSmall, width: 1254, height: 1254, smallWidth: 600 },
+  planning: { src: planning, small: planningSmall, width: 1254, height: 1254, smallWidth: 800 },
+  drawing: { src: drawing, small: drawingSmall, width: 2800, height: 1866, smallWidth: 1400 },
+} as const;
 
 // Methodology and advisory details retained from the supplied HTML prototype.
 export const stages = [

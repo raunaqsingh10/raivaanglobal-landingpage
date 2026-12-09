@@ -18,13 +18,7 @@ export default function Clients({ openDialog }: { openDialog: OpenDialog }) {
             key={kind}
             className={`client-story client-${kind} grid items-center gap-9 md:grid-cols-[1fr_1.3fr] lg:gap-24`}
           >
-            <div className="client-copy">
-              <h3>{copy.clients[kind].title}</h3>
-              <p>{copy.clients[kind].body}</p>
-              <TextLink onClick={() => openDialog(kind)}>
-                {copy.clients[kind].action}
-              </TextLink>
-            </div>
+              <h3 className="client-title">{copy.clients[kind].title}</h3>
             <figure className="client-image overflow-hidden">
               <img
                 src={images[kind]}
@@ -36,9 +30,16 @@ export default function Clients({ openDialog }: { openDialog: OpenDialog }) {
                 width="1122"
                 height="1402"
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </figure>
+              <div className="client-copy">
+                <p>{copy.clients[kind].body}</p>
+                <TextLink onClick={() => openDialog(kind)}>
+                  {copy.clients[kind].action}
+                </TextLink>
+              </div>
           </article>
         ))}
       </div>

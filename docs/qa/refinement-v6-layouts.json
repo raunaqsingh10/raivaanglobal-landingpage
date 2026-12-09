@@ -1,0 +1,989 @@
+[
+  {
+    "clients": [
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 33.59375,
+            "width": 276,
+            "x": 22,
+            "y": 3273.46875
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 246.421875,
+            "width": 276,
+            "x": 22,
+            "y": 3331.0625
+          },
+          {
+            "class": "client-copy",
+            "height": 288,
+            "width": 276,
+            "x": 22,
+            "y": 3601.484375
+          }
+        ],
+        "height": 616.015625
+      },
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 33.59375,
+            "width": 276,
+            "x": 22,
+            "y": 3949.484375
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 246.421875,
+            "width": 276,
+            "x": 22,
+            "y": 4007.078125
+          },
+          {
+            "class": "client-copy",
+            "height": 316,
+            "width": 276,
+            "x": 22,
+            "y": 4277.5
+          }
+        ],
+        "height": 644.015625
+      }
+    ],
+    "firm": [
+      {
+        "class": "",
+        "height": 151,
+        "width": 276,
+        "x": 22,
+        "y": 4724.5
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 276,
+        "width": 276,
+        "x": 22,
+        "y": 4903.5
+      },
+      {
+        "class": "firm-body",
+        "height": 327,
+        "width": 276,
+        "x": 22,
+        "y": 5207.5
+      },
+      {
+        "class": "confidentiality",
+        "height": 209,
+        "width": 276,
+        "x": 22,
+        "y": 5562.5
+      }
+    ],
+    "fonts": "loaded",
+    "footer": [
+      {
+        "height": 44,
+        "text": "Our approach",
+        "width": 128,
+        "x": 22,
+        "y": 6355.8125
+      },
+      {
+        "height": 44,
+        "text": "The firm",
+        "width": 128,
+        "x": 170,
+        "y": 6355.8125
+      },
+      {
+        "height": 44,
+        "text": "Privacy",
+        "width": 128,
+        "x": 22,
+        "y": 6407.8125
+      },
+      {
+        "height": 44,
+        "text": "Contact",
+        "width": 128,
+        "x": 170,
+        "y": 6407.8125
+      }
+    ],
+    "height": 1000,
+    "heroBelow": true,
+    "heroSubjects": [
+      {
+        "class": "hero-scene hero-scene-shoulder",
+        "height": 209.75,
+        "loaded": true,
+        "width": 190.4375
+      },
+      {
+        "class": "hero-scene hero-scene-aerial",
+        "height": 242.875,
+        "loaded": true,
+        "width": 149.03125
+      },
+      {
+        "class": "hero-scene hero-scene-drawing",
+        "height": 234.59375,
+        "loaded": true,
+        "width": 234.59375
+      }
+    ],
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "clients": [
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 33.59375,
+            "width": 346,
+            "x": 22,
+            "y": 3162.359375
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 308.921875,
+            "width": 346,
+            "x": 22,
+            "y": 3219.953125
+          },
+          {
+            "class": "client-copy",
+            "height": 232,
+            "width": 346,
+            "x": 22,
+            "y": 3552.875
+          }
+        ],
+        "height": 622.515625
+      },
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 33.59375,
+            "width": 346,
+            "x": 22,
+            "y": 3844.875
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 308.921875,
+            "width": 346,
+            "x": 22,
+            "y": 3902.46875
+          },
+          {
+            "class": "client-copy",
+            "height": 260,
+            "width": 346,
+            "x": 22,
+            "y": 4235.390625
+          }
+        ],
+        "height": 650.515625
+      }
+    ],
+    "firm": [
+      {
+        "class": "",
+        "height": 113.25,
+        "width": 346,
+        "x": 22,
+        "y": 4626.390625
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 346,
+        "width": 346,
+        "x": 22,
+        "y": 4767.640625
+      },
+      {
+        "class": "firm-body",
+        "height": 243,
+        "width": 346,
+        "x": 22,
+        "y": 5141.640625
+      },
+      {
+        "class": "confidentiality",
+        "height": 209,
+        "width": 346,
+        "x": 22,
+        "y": 5412.640625
+      }
+    ],
+    "fonts": "loaded",
+    "footer": [
+      {
+        "height": 44,
+        "text": "Our approach",
+        "width": 82.109375,
+        "x": 22,
+        "y": 6177.953125
+      },
+      {
+        "height": 44,
+        "text": "The firm",
+        "width": 50.75,
+        "x": 128.109375,
+        "y": 6177.953125
+      },
+      {
+        "height": 44,
+        "text": "Privacy",
+        "width": 43.390625,
+        "x": 202.859375,
+        "y": 6177.953125
+      },
+      {
+        "height": 44,
+        "text": "Contact",
+        "width": 48.4375,
+        "x": 270.25,
+        "y": 6177.953125
+      }
+    ],
+    "height": 1000,
+    "heroBelow": true,
+    "heroSubjects": [
+      {
+        "class": "hero-scene hero-scene-shoulder",
+        "height": 262.953125,
+        "loaded": true,
+        "width": 238.734375
+      },
+      {
+        "class": "hero-scene hero-scene-aerial",
+        "height": 304.46875,
+        "loaded": true,
+        "width": 186.828125
+      },
+      {
+        "class": "hero-scene hero-scene-drawing",
+        "height": 294.09375,
+        "loaded": true,
+        "width": 294.09375
+      }
+    ],
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "clients": [
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 36,
+            "width": 280.421875,
+            "x": 44,
+            "y": 3046.25
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 470,
+            "width": 364.578125,
+            "x": 359.421875,
+            "y": 2967.125
+          },
+          {
+            "class": "client-copy",
+            "height": 251.75,
+            "width": 280.421875,
+            "x": 44,
+            "y": 3106.25
+          }
+        ],
+        "height": 470
+      },
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 36,
+            "width": 280.4375,
+            "x": 443.5625,
+            "y": 3591.125
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 470,
+            "width": 364.5625,
+            "x": 44,
+            "y": 3525.125
+          },
+          {
+            "class": "client-copy",
+            "height": 278,
+            "width": 280.4375,
+            "x": 443.5625,
+            "y": 3651.125
+          }
+        ],
+        "height": 470
+      }
+    ],
+    "firm": [
+      {
+        "class": "",
+        "height": 89.09375,
+        "width": 679.984375,
+        "x": 44,
+        "y": 4176.125
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 295.890625,
+        "width": 295.890625,
+        "x": 44,
+        "y": 4297.21875
+      },
+      {
+        "class": "firm-body",
+        "height": 243,
+        "width": 348.09375,
+        "x": 375.890625,
+        "y": 4297.21875
+      },
+      {
+        "class": "confidentiality",
+        "height": 214.59375,
+        "width": 348.09375,
+        "x": 375.890625,
+        "y": 4572.21875
+      }
+    ],
+    "fonts": "loaded",
+    "footer": [
+      {
+        "height": 44,
+        "text": "Our approach",
+        "width": 82.109375,
+        "x": 403.3125,
+        "y": 5395.15625
+      },
+      {
+        "height": 44,
+        "text": "The firm",
+        "width": 50.75,
+        "x": 517.421875,
+        "y": 5395.15625
+      },
+      {
+        "height": 44,
+        "text": "Privacy",
+        "width": 43.390625,
+        "x": 600.171875,
+        "y": 5395.15625
+      },
+      {
+        "height": 44,
+        "text": "Contact",
+        "width": 48.4375,
+        "x": 675.5625,
+        "y": 5395.15625
+      }
+    ],
+    "height": 1000,
+    "heroBelow": true,
+    "heroSubjects": [
+      {
+        "class": "hero-scene hero-scene-shoulder",
+        "height": 448.796875,
+        "loaded": true,
+        "width": 421.59375
+      },
+      {
+        "class": "hero-scene hero-scene-aerial",
+        "height": 479.390625,
+        "loaded": true,
+        "width": 353.59375
+      },
+      {
+        "class": "hero-scene hero-scene-drawing",
+        "height": 442,
+        "loaded": true,
+        "width": 442
+      }
+    ],
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "clients": [
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 36,
+            "width": 391.296875,
+            "x": 44,
+            "y": 3425.21875
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 470,
+            "width": 508.703125,
+            "x": 470.296875,
+            "y": 3319.84375
+          },
+          {
+            "class": "client-copy",
+            "height": 199.25,
+            "width": 391.296875,
+            "x": 44,
+            "y": 3485.21875
+          }
+        ],
+        "height": 470
+      },
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 36,
+            "width": 391.3125,
+            "x": 587.6875,
+            "y": 3970.09375
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 470,
+            "width": 508.6875,
+            "x": 44,
+            "y": 3877.84375
+          },
+          {
+            "class": "client-copy",
+            "height": 225.5,
+            "width": 391.3125,
+            "x": 587.6875,
+            "y": 4030.09375
+          }
+        ],
+        "height": 470
+      }
+    ],
+    "firm": [
+      {
+        "class": "",
+        "height": 92.53125,
+        "width": 720,
+        "x": 44,
+        "y": 4528.84375
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 413.046875,
+        "width": 413.046875,
+        "x": 44,
+        "y": 4653.375
+      },
+      {
+        "class": "firm-body",
+        "height": 225.25,
+        "width": 485.953125,
+        "x": 493.046875,
+        "y": 4653.375
+      },
+      {
+        "class": "confidentiality",
+        "height": 155.796875,
+        "width": 485.953125,
+        "x": 493.046875,
+        "y": 4910.625
+      }
+    ],
+    "fonts": "loaded",
+    "footer": [
+      {
+        "height": 44,
+        "text": "Our approach",
+        "width": 82.109375,
+        "x": 658.3125,
+        "y": 5682.453125
+      },
+      {
+        "height": 44,
+        "text": "The firm",
+        "width": 50.75,
+        "x": 772.421875,
+        "y": 5682.453125
+      },
+      {
+        "height": 44,
+        "text": "Privacy",
+        "width": 43.390625,
+        "x": 855.171875,
+        "y": 5682.453125
+      },
+      {
+        "height": 44,
+        "text": "Contact",
+        "width": 48.4375,
+        "x": 930.5625,
+        "y": 5682.453125
+      }
+    ],
+    "height": 1000,
+    "heroBelow": true,
+    "heroSubjects": [
+      {
+        "class": "hero-scene hero-scene-shoulder",
+        "height": 617.09375,
+        "loaded": true,
+        "width": 579.6875
+      },
+      {
+        "class": "hero-scene hero-scene-aerial",
+        "height": 659.171875,
+        "loaded": true,
+        "width": 486.1875
+      },
+      {
+        "class": "hero-scene hero-scene-drawing",
+        "height": 607.75,
+        "loaded": true,
+        "width": 607.75
+      }
+    ],
+    "scrollWidth": 1023,
+    "width": 1023
+  },
+  {
+    "clients": [
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 38.390625,
+            "width": 383.03125,
+            "x": 44,
+            "y": 3325.5
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 390,
+            "width": 497.96875,
+            "x": 482.03125,
+            "y": 3279.703125
+          },
+          {
+            "class": "client-copy",
+            "height": 236,
+            "width": 383.03125,
+            "x": 44,
+            "y": 3387.890625
+          }
+        ],
+        "height": 390
+      },
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 38.390625,
+            "width": 383.046875,
+            "x": 596.953125,
+            "y": 3803.5
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 390,
+            "width": 497.953125,
+            "x": 44,
+            "y": 3757.703125
+          },
+          {
+            "class": "client-copy",
+            "height": 236,
+            "width": 383.046875,
+            "x": 596.953125,
+            "y": 3865.890625
+          }
+        ],
+        "height": 390
+      }
+    ],
+    "firm": [
+      {
+        "class": "",
+        "height": 92.625,
+        "width": 480.53125,
+        "x": 499.46875,
+        "y": 4356.703125
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 394.03125,
+        "width": 394.03125,
+        "x": 44,
+        "y": 4407.390625
+      },
+      {
+        "class": "firm-body",
+        "height": 187,
+        "width": 480.53125,
+        "x": 499.46875,
+        "y": 4479.328125
+      },
+      {
+        "class": "confidentiality",
+        "height": 155.796875,
+        "width": 480.53125,
+        "x": 499.46875,
+        "y": 4696.328125
+      }
+    ],
+    "fonts": "loaded",
+    "footer": [
+      {
+        "height": 44,
+        "text": "Our approach",
+        "width": 82.109375,
+        "x": 659.3125,
+        "y": 5389.28125
+      },
+      {
+        "height": 44,
+        "text": "The firm",
+        "width": 50.75,
+        "x": 773.421875,
+        "y": 5389.28125
+      },
+      {
+        "height": 44,
+        "text": "Privacy",
+        "width": 43.390625,
+        "x": 856.171875,
+        "y": 5389.28125
+      },
+      {
+        "height": 44,
+        "text": "Contact",
+        "width": 48.4375,
+        "x": 931.5625,
+        "y": 5389.28125
+      }
+    ],
+    "height": 1000,
+    "heroBelow": false,
+    "heroSubjects": [
+      {
+        "class": "hero-scene hero-scene-shoulder",
+        "height": 612,
+        "loaded": true,
+        "width": 390.859375
+      },
+      {
+        "class": "hero-scene hero-scene-aerial",
+        "height": 662.390625,
+        "loaded": true,
+        "width": 336.953125
+      },
+      {
+        "class": "hero-scene hero-scene-drawing",
+        "height": 404.34375,
+        "loaded": true,
+        "width": 404.34375
+      }
+    ],
+    "scrollWidth": 1024,
+    "width": 1024
+  },
+  {
+    "clients": [
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 51.84375,
+            "width": 410,
+            "x": 64,
+            "y": 3449.65625
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 510,
+            "width": 687.3125,
+            "x": 688.6875,
+            "y": 3336.578125
+          },
+          {
+            "class": "client-copy",
+            "height": 208,
+            "width": 410,
+            "x": 64,
+            "y": 3525.5
+          }
+        ],
+        "height": 510
+      },
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 51.84375,
+            "width": 410,
+            "x": 847.296875,
+            "y": 4033.65625
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 510,
+            "width": 687.296875,
+            "x": 64,
+            "y": 3934.578125
+          },
+          {
+            "class": "client-copy",
+            "height": 236,
+            "width": 410,
+            "x": 847.296875,
+            "y": 4109.5
+          }
+        ],
+        "height": 510
+      }
+    ],
+    "firm": [
+      {
+        "class": "",
+        "height": 129.90625,
+        "width": 673.421875,
+        "x": 702.578125,
+        "y": 4653.578125
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 552.1875,
+        "width": 552.1875,
+        "x": 64,
+        "y": 4653.578125
+      },
+      {
+        "class": "firm-body",
+        "height": 131,
+        "width": 673.421875,
+        "x": 702.578125,
+        "y": 4813.484375
+      },
+      {
+        "class": "confidentiality",
+        "height": 231.28125,
+        "width": 673.421875,
+        "x": 702.578125,
+        "y": 4974.484375
+      }
+    ],
+    "fonts": "loaded",
+    "footer": [
+      {
+        "height": 44,
+        "text": "Our approach",
+        "width": 82.109375,
+        "x": 1055.3125,
+        "y": 5786.421875
+      },
+      {
+        "height": 44,
+        "text": "The firm",
+        "width": 50.75,
+        "x": 1169.421875,
+        "y": 5786.421875
+      },
+      {
+        "height": 44,
+        "text": "Privacy",
+        "width": 43.390625,
+        "x": 1252.171875,
+        "y": 5786.421875
+      },
+      {
+        "height": 44,
+        "text": "Contact",
+        "width": 48.4375,
+        "x": 1327.5625,
+        "y": 5786.421875
+      }
+    ],
+    "height": 1000,
+    "heroBelow": false,
+    "heroSubjects": [
+      {
+        "class": "hero-scene hero-scene-shoulder",
+        "height": 612,
+        "loaded": true,
+        "width": 547.203125
+      },
+      {
+        "class": "hero-scene hero-scene-aerial",
+        "height": 662.390625,
+        "loaded": true,
+        "width": 471.734375
+      },
+      {
+        "class": "hero-scene hero-scene-drawing",
+        "height": 566.078125,
+        "loaded": true,
+        "width": 566.078125
+      }
+    ],
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "clients": [
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 52.796875,
+            "width": 410,
+            "x": 304,
+            "y": 3549.171875
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 510,
+            "width": 687.3125,
+            "x": 928.6875,
+            "y": 3436.578125
+          },
+          {
+            "class": "client-copy",
+            "height": 208,
+            "width": 410,
+            "x": 304,
+            "y": 3625.96875
+          }
+        ],
+        "height": 510
+      },
+      {
+        "children": [
+          {
+            "class": "client-title",
+            "height": 52.796875,
+            "width": 410,
+            "x": 1087.296875,
+            "y": 4133.171875
+          },
+          {
+            "class": "client-image overflow-hidden",
+            "height": 510,
+            "width": 687.296875,
+            "x": 304,
+            "y": 4034.578125
+          },
+          {
+            "class": "client-copy",
+            "height": 236,
+            "width": 410,
+            "x": 1087.296875,
+            "y": 4209.96875
+          }
+        ],
+        "height": 510
+      }
+    ],
+    "firm": [
+      {
+        "class": "",
+        "height": 129.90625,
+        "width": 672.53125,
+        "x": 943.46875,
+        "y": 4753.578125
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 551.46875,
+        "width": 551.46875,
+        "x": 304,
+        "y": 4753.578125
+      },
+      {
+        "class": "firm-body",
+        "height": 131,
+        "width": 672.53125,
+        "x": 943.46875,
+        "y": 4913.484375
+      },
+      {
+        "class": "confidentiality",
+        "height": 230.5625,
+        "width": 672.53125,
+        "x": 943.46875,
+        "y": 5074.484375
+      }
+    ],
+    "fonts": "loaded",
+    "footer": [
+      {
+        "height": 44,
+        "text": "Our approach",
+        "width": 82.109375,
+        "x": 1295.3125,
+        "y": 5891.421875
+      },
+      {
+        "height": 44,
+        "text": "The firm",
+        "width": 50.75,
+        "x": 1409.421875,
+        "y": 5891.421875
+      },
+      {
+        "height": 44,
+        "text": "Privacy",
+        "width": 43.390625,
+        "x": 1492.171875,
+        "y": 5891.421875
+      },
+      {
+        "height": 44,
+        "text": "Contact",
+        "width": 48.4375,
+        "x": 1567.5625,
+        "y": 5891.421875
+      }
+    ],
+    "height": 1080,
+    "heroBelow": false,
+    "heroSubjects": [
+      {
+        "class": "hero-scene hero-scene-shoulder",
+        "height": 612,
+        "loaded": true,
+        "width": 650
+      },
+      {
+        "class": "hero-scene hero-scene-aerial",
+        "height": 662.390625,
+        "loaded": true,
+        "width": 628.984375
+      },
+      {
+        "class": "hero-scene hero-scene-drawing",
+        "height": 568.796875,
+        "loaded": true,
+        "width": 568.796875
+      }
+    ],
+    "scrollWidth": 1920,
+    "width": 1920
+  }
+]

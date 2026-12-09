@@ -94,7 +94,7 @@ function EstatePlan() {
         <g
           className="review-notes"
           fill="currentColor"
-          fontSize="12"
+          fontSize="14"
           fontFamily="inherit"
         >
           <g className="review-note">
@@ -139,26 +139,29 @@ export default function AssuranceDiagram() {
       {
         all: "all",
         reduce: "(prefers-reduced-motion: reduce)",
-        desktop: "(min-width: 768px)",
+        desktop: "(min-width: 1024px)",
         roomy: "(min-height: 740px)",
       },
       (context) => {
         if (context.conditions?.reduce) return;
         const figure = root.querySelector<HTMLElement>(".assurance-figure")!;
         const select = gsap.utils.selector(root);
-        const top = context.conditions?.desktop ? 120 : 96;
+        const top = context.conditions?.desktop ? 112 : 96;
         const fits = figure.offsetHeight < window.innerHeight - top - 24;
-        const pin = Boolean(context.conditions?.roomy && fits);
+        // A brief desktop pause explains the relationship; phones keep native flow.
+        const pin = Boolean(
+          context.conditions?.desktop && context.conditions?.roomy && fits,
+        );
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: figure,
             start: pin ? `top ${top}px` : "top 58%",
             end: pin
-              ? () => `+=${Math.round(window.innerHeight * 0.85)}`
-              : "bottom 36%",
+              ? () => `+=${Math.min(400, Math.round(window.innerHeight * 0.42))}`
+              : "bottom 76%",
             pin: pin ? figure : false,
-            scrub: 0.55,
+            scrub: 0.35,
             invalidateOnRefresh: true,
             anticipatePin: 1,
           },
@@ -184,21 +187,22 @@ export default function AssuranceDiagram() {
             { opacity: 1, y: 0, stagger: 0.1, duration: 0.25 },
             0.45,
           )
+          // Emphasis follows the assessment layer; both roles remain readable.
           .fromTo(
             select(".assurance-future"),
-            { opacity: 0.18 },
-            { opacity: 1, duration: 0.5 },
-            0.2,
+            { opacity: 0.65 },
+            { opacity: 1, duration: 0.4 },
+            0.35,
           )
           .fromTo(
             select(".assurance-existing"),
             { opacity: 1 },
-            { opacity: 0.48, duration: 0.4 },
+            { opacity: 0.65, duration: 0.4 },
             0.35,
           )
           .fromTo(
             select(".assurance-with"),
-            { opacity: 0.3 },
+            { opacity: 0.65 },
             { opacity: 1, duration: 0.4 },
             0.2,
           )
@@ -210,15 +214,9 @@ export default function AssuranceDiagram() {
           )
           .fromTo(
             select(".role-detail"),
-            { opacity: 0, y: 8 },
-            { opacity: 1, y: 0, duration: 0.3 },
+            { y: 5 },
+            { y: 0, duration: 0.3 },
             0.65,
-          )
-          .fromTo(
-            select(".plan-building"),
-            { color: "#8e9983" },
-            { color: "#e0dccb", duration: 0.55 },
-            0.25,
           );
       },
       root,
@@ -249,6 +247,11 @@ export default function AssuranceDiagram() {
         <div className="assurance-layout grid items-center lg:grid-cols-[1.28fr_1fr]">
           <div className="estate-visual relative">
             <EstatePlan />
+            <ul className="assessment-key" aria-label="Independent assessment">
+              <li>Coverage</li>
+              <li>Coordination</li>
+              <li>Readiness</li>
+            </ul>
             <div
               className="security-elements flex justify-center gap-8"
               aria-label="Existing arrangements"
@@ -268,7 +271,11 @@ export default function AssuranceDiagram() {
                 effectiveness.
               </span>
             </p>
-            <p className="role-detail">Strategy · Oversight · Verification</p>
+            <ul className="role-detail" aria-label="RAIVAN's role">
+              <li>Strategy</li>
+              <li>Oversight</li>
+              <li>Verification</li>
+            </ul>
           </div>
         </div>
         <figcaption>

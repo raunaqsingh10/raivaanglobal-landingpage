@@ -1,0 +1,410 @@
+[
+  {
+    "art": {
+      "bottom": 741.1875,
+      "height": 276,
+      "right": 298,
+      "width": 276,
+      "x": 22,
+      "y": 465.1875
+    },
+    "badge": {
+      "bottom": 674.9375,
+      "height": 209.75,
+      "right": 298,
+      "width": 190.4375,
+      "x": 107.5625,
+      "y": 465.1875
+    },
+    "copy": {
+      "bottom": 432.1875,
+      "height": 311.1875,
+      "right": 298,
+      "width": 276,
+      "x": 22,
+      "y": 121
+    },
+    "drawing": {
+      "bottom": 741.171875,
+      "height": 234.59375,
+      "right": 256.59375,
+      "width": 234.59375,
+      "x": 22,
+      "y": 506.578125
+    },
+    "header": {
+      "bottom": 78,
+      "height": 78,
+      "right": 298,
+      "width": 276,
+      "x": 22,
+      "y": 0
+    },
+    "headline": {
+      "bottom": 200.1875,
+      "height": 79.1875,
+      "right": 298,
+      "width": 276,
+      "x": 22,
+      "y": 121
+    },
+    "viewport": {
+      "height": 1000,
+      "scrollWidth": 320,
+      "width": 320
+    },
+    "links": [
+      {
+        "height": 44,
+        "label": "RAIVAN Global — home",
+        "width": 152
+      },
+      {
+        "height": 44,
+        "label": "Contact",
+        "width": 52.15625
+      }
+    ],
+    "loaded": true
+  },
+  {
+    "art": {
+      "bottom": 794.09375,
+      "height": 346,
+      "right": 368,
+      "width": 346,
+      "x": 22,
+      "y": 448.09375
+    },
+    "badge": {
+      "bottom": 711.046875,
+      "height": 262.953125,
+      "right": 368,
+      "width": 238.734375,
+      "x": 129.265625,
+      "y": 448.09375
+    },
+    "copy": {
+      "bottom": 415.09375,
+      "height": 294.09375,
+      "right": 368,
+      "width": 346,
+      "x": 22,
+      "y": 121
+    },
+    "drawing": {
+      "bottom": 794.078125,
+      "height": 294.09375,
+      "right": 316.09375,
+      "width": 294.09375,
+      "x": 22,
+      "y": 499.984375
+    },
+    "header": {
+      "bottom": 78,
+      "height": 78,
+      "right": 368,
+      "width": 346,
+      "x": 22,
+      "y": 0
+    },
+    "headline": {
+      "bottom": 211.09375,
+      "height": 90.09375,
+      "right": 368,
+      "width": 346,
+      "x": 22,
+      "y": 121
+    },
+    "viewport": {
+      "height": 1000,
+      "scrollWidth": 390,
+      "width": 390
+    },
+    "links": [
+      {
+        "height": 44,
+        "label": "RAIVAN Global — home",
+        "width": 152
+      },
+      {
+        "height": 44,
+        "label": "Contact",
+        "width": 52.15625
+      }
+    ],
+    "loaded": true
+  },
+  {
+    "art": {
+      "bottom": 958.96875,
+      "height": 510,
+      "right": 724,
+      "width": 680,
+      "x": 44,
+      "y": 448.96875
+    },
+    "badge": {
+      "bottom": 897.765625,
+      "height": 448.796875,
+      "right": 724,
+      "width": 421.59375,
+      "x": 302.40625,
+      "y": 448.96875
+    },
+    "copy": {
+      "bottom": 418.96875,
+      "height": 294.96875,
+      "right": 724,
+      "width": 680,
+      "x": 44,
+      "y": 124
+    },
+    "drawing": {
+      "bottom": 957.265625,
+      "height": 442,
+      "right": 486,
+      "width": 442,
+      "x": 44,
+      "y": 515.265625
+    },
+    "header": {
+      "bottom": 96,
+      "height": 96,
+      "right": 724,
+      "width": 680,
+      "x": 44,
+      "y": 0
+    },
+    "headline": {
+      "bottom": 243.96875,
+      "height": 89.96875,
+      "right": 694,
+      "width": 650,
+      "x": 44,
+      "y": 154
+    },
+    "viewport": {
+      "height": 1000,
+      "scrollWidth": 768,
+      "width": 768
+    },
+    "links": [
+      {
+        "height": 44,
+        "label": "RAIVAN Global — home",
+        "width": 176
+      },
+      {
+        "height": 44,
+        "label": "Contact",
+        "width": 52.15625
+      }
+    ],
+    "loaded": true
+  },
+  {
+    "art": {
+      "bottom": 844,
+      "height": 720,
+      "right": 980,
+      "width": 636.46875,
+      "x": 343.53125,
+      "y": 124
+    },
+    "badge": {
+      "bottom": 736,
+      "height": 612,
+      "right": 980,
+      "width": 369.140625,
+      "x": 610.859375,
+      "y": 124
+    },
+    "copy": {
+      "bottom": 604.3125,
+      "height": 480.3125,
+      "right": 474.765625,
+      "width": 430.765625,
+      "x": 44,
+      "y": 124
+    },
+    "drawing": {
+      "bottom": 678.671875,
+      "height": 381.875,
+      "right": 725.40625,
+      "width": 381.875,
+      "x": 343.53125,
+      "y": 296.796875
+    },
+    "header": {
+      "bottom": 96,
+      "height": 96,
+      "right": 980,
+      "width": 936,
+      "x": 44,
+      "y": 0
+    },
+    "headline": {
+      "bottom": 307.3125,
+      "height": 113.3125,
+      "right": 474.765625,
+      "width": 430.765625,
+      "x": 44,
+      "y": 194
+    },
+    "viewport": {
+      "height": 1000,
+      "scrollWidth": 1024,
+      "width": 1024
+    },
+    "links": [
+      {
+        "height": 44,
+        "label": "RAIVAN Global — home",
+        "width": 176
+      },
+      {
+        "height": 44,
+        "label": "Contact",
+        "width": 52.15625
+      }
+    ],
+    "loaded": true
+  },
+  {
+    "art": {
+      "bottom": 844,
+      "height": 720,
+      "right": 1375.1875,
+      "width": 891.0625,
+      "x": 484.125,
+      "y": 124
+    },
+    "badge": {
+      "bottom": 736,
+      "height": 612,
+      "right": 1375.1875,
+      "width": 516.8125,
+      "x": 858.375,
+      "y": 124
+    },
+    "copy": {
+      "bottom": 648.78125,
+      "height": 524.78125,
+      "right": 714.796875,
+      "width": 650,
+      "x": 64.796875,
+      "y": 124
+    },
+    "drawing": {
+      "bottom": 831.421875,
+      "height": 534.625,
+      "right": 1018.75,
+      "width": 534.625,
+      "x": 484.125,
+      "y": 296.796875
+    },
+    "header": {
+      "bottom": 96,
+      "height": 96,
+      "right": 1375.1875,
+      "width": 1310.390625,
+      "x": 64.796875,
+      "y": 0
+    },
+    "headline": {
+      "bottom": 351.78125,
+      "height": 157.78125,
+      "right": 714.796875,
+      "width": 650,
+      "x": 64.796875,
+      "y": 194
+    },
+    "viewport": {
+      "height": 1000,
+      "scrollWidth": 1440,
+      "width": 1440
+    },
+    "links": [
+      {
+        "height": 44,
+        "label": "RAIVAN Global — home",
+        "width": 176
+      },
+      {
+        "height": 44,
+        "label": "Contact",
+        "width": 52.15625
+      }
+    ],
+    "loaded": true
+  },
+  {
+    "art": {
+      "bottom": 854,
+      "height": 720,
+      "right": 1833.59375,
+      "width": 1188.078125,
+      "x": 645.515625,
+      "y": 134
+    },
+    "badge": {
+      "bottom": 746,
+      "height": 612,
+      "right": 1833.59375,
+      "width": 650,
+      "x": 1183.59375,
+      "y": 134
+    },
+    "copy": {
+      "bottom": 674.59375,
+      "height": 540.59375,
+      "right": 736.40625,
+      "width": 650,
+      "x": 86.40625,
+      "y": 134
+    },
+    "drawing": {
+      "bottom": 875.59375,
+      "height": 568.796875,
+      "right": 1214.3125,
+      "width": 568.796875,
+      "x": 645.515625,
+      "y": 306.796875
+    },
+    "header": {
+      "bottom": 96,
+      "height": 96,
+      "right": 1833.59375,
+      "width": 1747.1875,
+      "x": 86.40625,
+      "y": 0
+    },
+    "headline": {
+      "bottom": 377.59375,
+      "height": 173.59375,
+      "right": 736.40625,
+      "width": 650,
+      "x": 86.40625,
+      "y": 204
+    },
+    "viewport": {
+      "height": 1000,
+      "scrollWidth": 1920,
+      "width": 1920
+    },
+    "links": [
+      {
+        "height": 44,
+        "label": "RAIVAN Global — home",
+        "width": 176
+      },
+      {
+        "height": 44,
+        "label": "Contact",
+        "width": 52.15625
+      }
+    ],
+    "loaded": true
+  }
+]

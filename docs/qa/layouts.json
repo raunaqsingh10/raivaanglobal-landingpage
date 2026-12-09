@@ -1,0 +1,58 @@
+[
+  {
+    "height": 568,
+    "overflow": [],
+    "phonePinSpacers": 0,
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "height": 812,
+    "overflow": [],
+    "phonePinSpacers": 0,
+    "scrollWidth": 375,
+    "width": 375
+  },
+  {
+    "height": 844,
+    "overflow": [],
+    "phonePinSpacers": 0,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "height": 1024,
+    "overflow": [],
+    "phonePinSpacers": 0,
+    "scrollWidth": 768,
+    "width": 768
+  },
+  {
+    "height": 768,
+    "overflow": [],
+    "phonePinSpacers": null,
+    "scrollWidth": 1024,
+    "width": 1024
+  },
+  {
+    "height": 800,
+    "overflow": [],
+    "phonePinSpacers": null,
+    "scrollWidth": 1280,
+    "width": 1280
+  },
+  {
+    "height": 900,
+    "overflow": [],
+    "phonePinSpacers": null,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "height": 1080,
+    "overflow": [],
+    "phonePinSpacers": null,
+    "scrollWidth": 1920,
+    "width": 1920
+  }
+]

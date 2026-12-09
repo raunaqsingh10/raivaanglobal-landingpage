@@ -1,0 +1,148 @@
+{
+  "installed_on": "2026-12-09",
+  "scope": "user-wide Codex skills",
+  "method": "built-in skill-installer at pinned repository commits",
+  "repositories": [
+    {
+      "repo": "Nutlope/hallmark",
+      "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "paths": [
+        "skills/hallmark"
+      ],
+      "name": null,
+      "exit_code": 0
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "sha": "446a8aa66ce04ca9cfc5290c8b6352507cb57942",
+      "paths": [
+        ".agents/skills/impeccable"
+      ],
+      "name": null,
+      "exit_code": 0
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "sha": "1251a9da920a3bb161f5210fa812c0d5e3405712",
+      "paths": [
+        "skills/animate-expo",
+        "skills/animate",
+        "skills/animation-performance",
+        "skills/animation-vocabulary",
+        "skills/apple-design",
+        "skills/ask-emil",
+        "skills/ask-sonner",
+        "skills/break-ui",
+        "skills/choreograph",
+        "skills/emil-design-eng",
+        "skills/find-animation-opportunities",
+        "skills/fix-layout-shift",
+        "skills/gestures",
+        "skills/improve-animations",
+        "skills/interrupt-ui",
+        "skills/learn-taste",
+        "skills/mobile-native",
+        "skills/pick-ui-library",
+        "skills/prototype",
+        "skills/remove-animations",
+        "skills/review-animations",
+        "skills/write-swift"
+      ],
+      "name": null,
+      "exit_code": 0
+    },
+    {
+      "repo": "anthropics/skills",
+      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "paths": [
+        "skills/frontend-design"
+      ],
+      "name": null,
+      "exit_code": 0
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "paths": [
+        "skills/taste-skill"
+      ],
+      "name": null,
+      "exit_code": 0
+    },
+    {
+      "repo": "agiwhitelist/auteur",
+      "sha": "9bca227df9877e60dc45d49783c8cbd885eccd9b",
+      "paths": [
+        "."
+      ],
+      "name": "auteur",
+      "exit_code": 0
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "paths": [
+        "skills/gsap-core",
+        "skills/gsap-frameworks",
+        "skills/gsap-performance",
+        "skills/gsap-plugins",
+        "skills/gsap-react",
+        "skills/gsap-scrolltrigger",
+        "skills/gsap-timeline",
+        "skills/gsap-utils"
+      ],
+      "name": null,
+      "exit_code": 0
+    },
+    {
+      "repo": "SandroHub013/awwwards-skill",
+      "sha": "08417dd4461165fd7ec6b56e0c7f7213f2541164",
+      "paths": [
+        "."
+      ],
+      "name": "awwwards-skill",
+      "exit_code": 0
+    },
+    {
+      "repo": "tsogjavklann/awwwards-3d",
+      "sha": "01072bd4a16f2936633b6209ee3b2aa3fb3b2e4f",
+      "paths": [
+        "."
+      ],
+      "name": "awwwards-3d",
+      "exit_code": 0
+    },
+    {
+      "repo": "Leonxlnx/taste-skill-classics",
+      "sha": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "paths": [
+        "skills/soft-skill"
+      ],
+      "name": "high-end-visual-design",
+      "exit_code": 0
+    },
+    {
+      "repo": "Leonxlnx/imagegen-skills",
+      "sha": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+      "paths": [
+        "skills/brandkit"
+      ],
+      "name": null,
+      "exit_code": 0
+    },
+    {
+      "repo": "Ga14ctic/awwwards-skill",
+      "sha": "5a15177521a6bc255f5211006e6e7f9dea608481",
+      "paths": [
+        "awwwards/skills/awwwards"
+      ],
+      "name": "awwwards-orchestrator",
+      "exit_code": 0
+    }
+  ],
+  "notes": [
+    "redesign-existing-projects is incorporated into current design-taste-frontend upstream",
+    "Tobi branding method skipped under user instruction because no identifiable source was found",
+    "The previous Taste skill is preserved under ~/.codex/skill-backups"
+  ]
+}

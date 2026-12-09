@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { XIcon } from "@phosphor-icons/react";
 import { stages } from "../content";
 import type { DialogKind, OpenDialog } from "../content";
-import { ConsultationButton } from "./UI";
+import { ConsultationButton, Wordmark } from "./UI";
 const titles: Record<DialogKind, string> = {
   methodology: "Our methodology",
   private: "Private advisory",
@@ -76,7 +76,7 @@ export default function DetailDialog({
       {kind && (
         <div className="dialog-content">
           <div className="mb-16 flex items-center justify-between gap-6">
-            <p className="dialog-brand">RAIVAN Global</p>
+            <Wordmark className="dialog-brand" />
             <button
               type="button"
               className="dialog-close flex items-center justify-center"

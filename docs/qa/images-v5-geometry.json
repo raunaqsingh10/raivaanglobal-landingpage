@@ -1,0 +1,404 @@
+[
+  {
+    "artBelow": true,
+    "firmOrder": [
+      {
+        "class": "",
+        "height": 151.03125,
+        "top": 4812.015625,
+        "width": 276,
+        "x": 22
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 276,
+        "top": 4991.046875,
+        "width": 276,
+        "x": 22
+      },
+      {
+        "class": "firm-body",
+        "height": 327,
+        "top": 5295.046875,
+        "width": 276,
+        "x": 22
+      },
+      {
+        "class": "confidentiality",
+        "height": 209,
+        "top": 5650.046875,
+        "width": 276,
+        "x": 22
+      }
+    ],
+    "heroWidth": 276,
+    "heroX": 22,
+    "scrollWidth": 320,
+    "subjects": [
+      {
+        "height": 196.6484375,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-shoulder",
+        "width": 176.6328125,
+        "x": 22
+      },
+      {
+        "height": 175.9453125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-architecture",
+        "width": 146.2734375,
+        "x": 22
+      },
+      {
+        "height": 148.34375,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-aerial",
+        "width": 126.953125,
+        "x": 171.0390625
+      },
+      {
+        "height": 210.4453125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-planning",
+        "width": 173.875,
+        "x": 124.1171875
+      }
+    ],
+    "width": 320
+  },
+  {
+    "artBelow": true,
+    "firmOrder": [
+      {
+        "class": "",
+        "height": 113.2734375,
+        "top": 4704.9921875,
+        "width": 346,
+        "x": 22
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 346,
+        "top": 4846.265625,
+        "width": 346,
+        "x": 22
+      },
+      {
+        "class": "firm-body",
+        "height": 243,
+        "top": 5220.265625,
+        "width": 346,
+        "x": 22
+      },
+      {
+        "class": "confidentiality",
+        "height": 209,
+        "top": 5491.265625,
+        "width": 346,
+        "x": 22
+      }
+    ],
+    "heroWidth": 346,
+    "heroX": 22,
+    "scrollWidth": 390,
+    "subjects": [
+      {
+        "height": 246.5234375,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-shoulder",
+        "width": 221.4375,
+        "x": 22
+      },
+      {
+        "height": 220.5703125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-architecture",
+        "width": 183.375,
+        "x": 22
+      },
+      {
+        "height": 185.96875,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-aerial",
+        "width": 159.15625,
+        "x": 208.8359375
+      },
+      {
+        "height": 263.8203125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-planning",
+        "width": 217.9765625,
+        "x": 150.015625
+      }
+    ],
+    "width": 390
+  },
+  {
+    "artBelow": true,
+    "firmOrder": [
+      {
+        "class": "",
+        "height": 89.078125,
+        "top": 4176.1171875,
+        "width": 680,
+        "x": 44
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 680,
+        "top": 4297.1953125,
+        "width": 680,
+        "x": 44
+      },
+      {
+        "class": "firm-body",
+        "height": 131,
+        "top": 5009.1953125,
+        "width": 680,
+        "x": 44
+      },
+      {
+        "class": "confidentiality",
+        "height": 127.796875,
+        "top": 5172.1953125,
+        "width": 680,
+        "x": 44
+      }
+    ],
+    "heroWidth": 680,
+    "heroX": 44,
+    "scrollWidth": 768,
+    "subjects": [
+      {
+        "height": 316.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-shoulder",
+        "width": 435.1953125,
+        "x": 44
+      },
+      {
+        "height": 249.8984375,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-architecture",
+        "width": 374,
+        "x": 44
+      },
+      {
+        "height": 255,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-aerial",
+        "width": 299.1953125,
+        "x": 424.796875
+      },
+      {
+        "height": 290.6953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-planning",
+        "width": 387.59375,
+        "x": 336.3984375
+      }
+    ],
+    "width": 768
+  },
+  {
+    "artBelow": false,
+    "firmOrder": [
+      {
+        "class": "",
+        "height": 92.640625,
+        "top": 4356.75,
+        "width": 480.53125,
+        "x": 499.46875
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 394.03125,
+        "top": 4407.453125,
+        "width": 394.03125,
+        "x": 44
+      },
+      {
+        "class": "firm-body",
+        "height": 187,
+        "top": 4479.390625,
+        "width": 480.53125,
+        "x": 499.46875
+      },
+      {
+        "class": "confidentiality",
+        "height": 155.796875,
+        "top": 4696.390625,
+        "width": 480.53125,
+        "x": 499.46875
+      }
+    ],
+    "heroWidth": 936,
+    "heroX": 44,
+    "scrollWidth": 1024,
+    "subjects": [
+      {
+        "height": 475.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-shoulder",
+        "width": 393.953125,
+        "x": 372.9140625
+      },
+      {
+        "height": 367.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-architecture",
+        "width": 381.0390625,
+        "x": 334.1640625
+      },
+      {
+        "height": 367.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-aerial",
+        "width": 284.1640625,
+        "x": 695.828125
+      },
+      {
+        "height": 410.3984375,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-planning",
+        "width": 361.6640625,
+        "x": 618.328125
+      }
+    ],
+    "width": 1024
+  },
+  {
+    "artBelow": false,
+    "firmOrder": [
+      {
+        "class": "",
+        "height": 129.90625,
+        "top": 4721.578125,
+        "width": 673.4140625,
+        "x": 702.5859375
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 552.1875,
+        "top": 4721.578125,
+        "width": 552.1875,
+        "x": 64
+      },
+      {
+        "class": "firm-body",
+        "height": 131,
+        "top": 4881.484375,
+        "width": 673.4140625,
+        "x": 702.5859375
+      },
+      {
+        "class": "confidentiality",
+        "height": 231.28125,
+        "top": 5042.484375,
+        "width": 673.4140625,
+        "x": 702.5859375
+      }
+    ],
+    "heroWidth": 1310.3984375,
+    "heroX": 64.796875,
+    "scrollWidth": 1440,
+    "subjects": [
+      {
+        "height": 475.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-shoulder",
+        "width": 551.5390625,
+        "x": 525.2734375
+      },
+      {
+        "height": 367.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-architecture",
+        "width": 533.4609375,
+        "x": 471.0234375
+      },
+      {
+        "height": 367.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-aerial",
+        "width": 397.828125,
+        "x": 977.359375
+      },
+      {
+        "height": 410.3984375,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-planning",
+        "width": 506.3359375,
+        "x": 868.8515625
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "artBelow": false,
+    "firmOrder": [
+      {
+        "class": "",
+        "height": 129.90625,
+        "top": 4753.578125,
+        "width": 672.53125,
+        "x": 943.46875
+      },
+      {
+        "class": "firm-image overflow-hidden",
+        "height": 551.46875,
+        "top": 4753.578125,
+        "width": 551.46875,
+        "x": 304
+      },
+      {
+        "class": "firm-body",
+        "height": 131,
+        "top": 4913.484375,
+        "width": 672.53125,
+        "x": 943.46875
+      },
+      {
+        "class": "confidentiality",
+        "height": 230.5625,
+        "top": 5074.484375,
+        "width": 672.53125,
+        "x": 943.46875
+      }
+    ],
+    "heroWidth": 1747.1953125,
+    "heroX": 86.3984375,
+    "scrollWidth": 1920,
+    "subjects": [
+      {
+        "height": 475.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-shoulder",
+        "width": 735.390625,
+        "x": 700.359375
+      },
+      {
+        "height": 367.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-architecture",
+        "width": 711.28125,
+        "x": 628.03125
+      },
+      {
+        "height": 367.1953125,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-aerial",
+        "width": 530.4453125,
+        "x": 1303.140625
+      },
+      {
+        "height": 410.3984375,
+        "loaded": true,
+        "subject": "hero-scene hero-scene-planning",
+        "width": 675.109375,
+        "x": 1158.4765625
+      }
+    ],
+    "width": 1920
+  }
+]

@@ -1,4 +1,4 @@
-import { copy, images } from "../content";
+import { artwork, copy } from "../content";
 import { TextLink } from "./UI";
 
 export default function Hero() {
@@ -16,19 +16,30 @@ export default function Hero() {
         <TextLink href="#approach">{copy.hero.action}</TextLink>
       </div>
       <figure
-        className="hero-art relative overflow-hidden"
-        aria-label="Special Forces heritage, estate planning and a private residence at dusk"
+        className="hero-art overflow-hidden"
+        role="img"
+        aria-label="A curved Special Forces shoulder title on charcoal fabric, residential grounds seen from above, and fine architectural drawing lines emerging from shadow"
       >
-        <img
-          src={images.hero}
-          srcSet={`${images.heroSmall} 800w, ${images.hero} 1122w`}
-          sizes="(max-width: 767px) calc(100vw - 44px), (max-width: 1440px) 45vw, 644px"
-          width="1122"
-          height="1402"
-          fetchPriority="high"
-          alt="Maroon Special Forces badge, an estate site plan being annotated, and an Indian residence at dusk"
-          className="hero-photo"
-        />
+        {([
+          ["shoulder", artwork.shoulder],
+          ["aerial", artwork.aerial],
+          ["drawing", artwork.drawing],
+        ] as const).map(([subject, image]) => (
+          <div key={subject} className={`hero-scene hero-scene-${subject}`}>
+            <img
+              src={image.src}
+              srcSet={`${image.small} ${image.smallWidth}w, ${image.src} ${image.width}w`}
+              sizes={subject === "drawing"
+                ? "(max-width: 767px) calc(200vw - 88px), (max-width: 1023px) 145vw, 100vw"
+                : "(max-width: 767px) 65vw, (max-width: 1023px) 60vw, 40vw"}
+              width={image.width}
+              height={image.height}
+              fetchPriority={subject === "shoulder" ? "high" : "auto"}
+              decoding="async"
+              alt=""
+            />
+          </div>
+        ))}
       </figure>
     </section>
   );
