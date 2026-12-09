@@ -31,3 +31,12 @@ shoulder title → hands on a site plan → the estate from above → closer, wi
 boundary wall → main gate and gatehouse → control room → industrial gate. About 15.6 s, quick dips through black
 between shots, the same flicker, grain and vignette as before. Rebuild with `scripts/build-hero-film.sh`.
 Unused alternates: `shoulder-a.jpg`, `shoulder-b.jpg`.
+
+## V4.3 — Sharper film, layout fixes
+
+- Film rendered at 1440×1800 (phones get 1080×1350), lanczos scaling, light sharpening and a finer, static grain,
+  encoded at higher quality with a bitrate cap: about 4.9 MB MP4 / 3.5 MB WebM on desktop, 3.2 / 2.0 MB on phones.
+- Phones: the estate plan is drawn upright (a quarter turn) so it fills the screen; the two statements swap in place.
+- Tablets (≤1100 px): plan full width, statements side by side, caption below.
+- Client cards: heading above paragraph instead of two narrow columns.
+- One step of space between the methodology band and the clients section.

@@ -10,14 +10,15 @@
 #   7 the control room
 #   8 an industrial gate     enterprise clients
 #
-# Output: assets/film/hero-film(.mp4|.webm), a 720 px version of each, and a poster.
+# Output: assets/film/hero-film(.mp4|.webm) at 1440x1800, a 1080x1350 version of each
+# (the "-720" files, named for their slot), and a poster.
 # Requires ffmpeg (with libx264 and libvpx) and, to redraw the overlay PNGs from
 # their SVGs, any SVG renderer. The PNGs are committed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 S=assets/film/stills; O=assets/film/overlay; OUT=assets/film
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-W=1080; H=1350; FPS=25
+W=1440; H=1800; FPS=25
 
 # shot <name> <still> <seconds> <zoom from> <zoom to> <focus x> <focus y> <eq grade>
 # A slow push towards a focus point, on a 2x canvas so the motion stays smooth.
@@ -25,7 +26,7 @@ shot() {
   local name=$1 src=$2 dur=$3 z0=$4 z1=$5 fx=$6 fy=$7 grade=$8
   local n; n=$(awk "BEGIN{print int($dur*$FPS)}")
   ffmpeg -loglevel error -y -loop 1 -framerate $FPS -t "$dur" -i "$src" -vf "\
-scale=$((W*2)):$((H*2)):force_original_aspect_ratio=increase,crop=$((W*2)):$((H*2)),\
+scale=$((W*2)):$((H*2)):force_original_aspect_ratio=increase:flags=lanczos,crop=$((W*2)):$((H*2)),\
 zoompan=z='$z0+($z1-$z0)*on/$n':x='iw*$fx-iw/zoom/2':y='ih*$fy-ih/zoom/2':d=1:s=${W}x${H}:fps=$FPS,\
 eq=$grade,format=yuv420p" -t "$dur" -c:v libx264 -crf 12 -preset fast "$TMP/$name.mp4"
 }
@@ -45,7 +46,7 @@ ffmpeg -loglevel error -y \
 a='alpha(X,Y)*clip((Y-((1-clip((T-0.45)/1.3,0,1))*(H+120)-120))/120,0,1)'[lay];\
 [2]format=rgba,fade=t=in:st=2.35:d=0.25:alpha=1[find];\
 [0]format=rgba[bg];[bg][lay]overlay=format=auto[a];[a][find]overlay=format=auto,format=rgb24,\
-scale=$((W*2)):$((H*2)),\
+scale=$((W*2)):$((H*2)):flags=lanczos,\
 zoompan=z='1.0+0.05*on/95':x='iw*0.56-iw/zoom/2':y='ih*0.52-ih/zoom/2':d=1:s=${W}x${H}:fps=$FPS,\
 eq=brightness=-0.02:$GRADE,format=yuv420p" -t 3.8 -c:v libx264 -crf 12 -preset fast "$TMP/s4.mp4"
 
@@ -70,19 +71,19 @@ done
 total=$acc; fadeout=$(awk "BEGIN{print $total-0.45}")
 graph+="${prev}fade=t=in:st=0:d=0.5,fade=t=out:st=$fadeout:d=0.45,\
 eq=eval=frame:brightness='0.012*sin(2*PI*t*5.3)+0.02*(random(0)-0.5)-0.09*lt(mod(t+0.3,3.7),0.05)-0.05*lt(mod(t,6.1),0.04)',\
-vignette=angle=PI/4.2,noise=alls=9:allf=t+u,format=yuv420p"
+vignette=angle=PI/4.2,unsharp=5:5:0.35,noise=alls=2,format=yuv420p"
 # shellcheck disable=SC2086
 ffmpeg -loglevel error -y $inputs -filter_complex "$graph" -t "$total" \
-  -c:v libx264 -crf 28 -preset slow -profile:v high -pix_fmt yuv420p -movflags +faststart -an \
+  -c:v libx264 -crf 23 -maxrate 3M -bufsize 6M -preset slow -tune film -x264-params aq-mode=3 -profile:v high -pix_fmt yuv420p -movflags +faststart -an \
   $OUT/hero-film.mp4
 
-# A lighter version for phones.
-ffmpeg -loglevel error -y -i $OUT/hero-film.mp4 -vf scale=720:900 -c:v libx264 -crf 29 -preset slow \
+# A lighter version for phones (still sharp on high-density screens).
+ffmpeg -loglevel error -y -i $OUT/hero-film.mp4 -vf scale=1080:1350:flags=lanczos -c:v libx264 -crf 24 -maxrate 1800k -bufsize 3600k -preset slow -tune film -x264-params aq-mode=3 \
   -movflags +faststart -an $OUT/hero-film-720.mp4
 
 # WebM (VP9) versions.
-ffmpeg -loglevel error -y -i $OUT/hero-film.mp4 -c:v libvpx-vp9 -b:v 0 -crf 41 -row-mt 1 -deadline good -cpu-used 4 -an $OUT/hero-film.webm
-ffmpeg -loglevel error -y -i $OUT/hero-film-720.mp4 -c:v libvpx-vp9 -b:v 0 -crf 43 -row-mt 1 -deadline good -cpu-used 4 -an $OUT/hero-film-720.webm
+ffmpeg -loglevel error -y -i $OUT/hero-film.mp4 -c:v libvpx-vp9 -b:v 0 -crf 33 -row-mt 1 -deadline good -cpu-used 4 -an $OUT/hero-film.webm
+ffmpeg -loglevel error -y -i $OUT/hero-film-720.mp4 -c:v libvpx-vp9 -b:v 0 -crf 35 -row-mt 1 -deadline good -cpu-used 4 -an $OUT/hero-film-720.webm
 
 # Poster: the first sharp frame of the shoulder shot.
 ffmpeg -loglevel error -y -ss 1.0 -i $OUT/hero-film.mp4 -frames:v 1 -q:v 3 $OUT/hero-poster.jpg

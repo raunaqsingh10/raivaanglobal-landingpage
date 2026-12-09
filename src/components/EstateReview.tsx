@@ -106,30 +106,64 @@ function Review() {
   );
 }
 
-const places = [
-  { label: "Service lane", x: 4, y: 2.6 },
-  { label: "Service gate", x: 82, y: 2.6, center: true },
+type Place = {
+  label: string;
+  x: number;
+  y: number;
+  center?: boolean;
+  strong?: boolean;
+  /** Hidden on the upright (phone) plan, where it would run off the edge. */
+  landscapeOnly?: boolean;
+  /** Where the label sits on the upright plan, when the turned spot does not fit. */
+  up?: { left: number; top: number; center?: boolean };
+};
+
+const places: Place[] = [
+  { label: "Service lane", x: 4, y: 2.6, landscapeOnly: true },
+  { label: "Service gate", x: 82, y: 2.6, center: true, up: { left: 84, top: 86.5, center: true } },
   { label: "Main residence", x: 50, y: 39, center: true, strong: true },
-  { label: "Guard post", x: 11.5, y: 23.4, center: true },
+  { label: "Guard post", x: 11.5, y: 23.4, center: true, up: { left: 70, top: 11.5, center: true } },
   { label: "Gatehouse", x: 61.5, y: 81.6 },
   { label: "Staff quarters", x: 16.6, y: 70, center: true },
   { label: "Pool", x: 79.5, y: 35.3, center: true },
   { label: "Control room", x: 39, y: 46.6 },
-  { label: "Main gate", x: 50, y: 95.5, center: true },
-  { label: "Road", x: 4, y: 95.5 },
+  { label: "Main gate", x: 50, y: 95.5, center: true, up: { left: 2, top: 44 } },
+  { label: "Road", x: 4, y: 95.5, landscapeOnly: true },
 ];
 
+// Positions are percentages of the landscape plan. On phones the plan is drawn
+// upright (turned a quarter clockwise), so a point at (x%, y%) moves to
+// (100 - y%, x%); `flip` puts the label on the left of its number there.
 const findings = [
-  { n: 1, label: "Coverage", note: "Unobserved stretch of the perimeter", x: 54, y: 13 },
+  { n: 1, label: "Coverage", note: "Unobserved stretch of the perimeter", x: 54, y: 13, flip: true },
   { n: 2, label: "Coordination", note: "Gatehouse to control room", x: 43.6, y: 73.4 },
-  { n: 3, label: "Readiness", note: "Response to the service gate", x: 22, y: 19.7 },
+  { n: 3, label: "Readiness", note: "Response to the service gate", x: 22, y: 19.7, flip: true },
 ];
+
+const at = (x: number, y: number, upright: boolean) =>
+  upright ? { left: `${100 - y}%`, top: `${x}%` } : { left: `${x}%`, top: `${y}%` };
+
+/** Phones get the plan upright so it can fill the screen. */
+function useUpright() {
+  const [upright, setUpright] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const sync = () => setUpright(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+  return upright;
+}
 
 export default function EstateReview() {
   const outer = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [reviewed, setReviewed] = useState(false);
   const [static_, setStatic] = useState(false);
+  const upright = useUpright();
+  const viewBox = upright ? "0 0 640 1000" : "0 0 1000 640";
+  const turn = upright ? "translate(640 0) rotate(90)" : undefined;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -182,24 +216,28 @@ export default function EstateReview() {
           className="review-figure"
           aria-label="An estate and its existing security: cameras, guard posts, a patrol route and a control room. Under RAIVAN's independent review, the same arrangements show an unobserved stretch of wall, the link between gatehouse and control room, and the response route to the service gate."
         >
-          <div className="review-canvas">
-            <svg className="layer layer-existing" viewBox="0 0 1000 640" aria-hidden="true">
-              <Plan />
-              <Security />
+          <div className={`review-canvas ${upright ? "is-upright" : ""}`}>
+            <svg className="layer layer-existing" viewBox={viewBox} aria-hidden="true">
+              <g transform={turn}>
+                <Plan />
+                <Security />
+              </g>
             </svg>
             <div className="layer layer-review" aria-hidden="true">
-              <svg viewBox="0 0 1000 640">
-                <g className="dimmed">
-                  <Plan />
-                  <Security />
+              <svg viewBox={viewBox}>
+                <g transform={turn}>
+                  <g className="dimmed">
+                    <Plan />
+                    <Security />
+                  </g>
+                  <Review />
                 </g>
-                <Review />
               </svg>
               {findings.map((f) => (
                 <span
                   key={f.n}
-                  className="finding"
-                  style={{ left: `${f.x}%`, top: `${f.y}%` }}
+                  className={`finding ${upright && f.flip ? "is-flipped" : ""}`}
+                  style={at(f.x, f.y, upright)}
                 >
                   <b>{f.n}</b>
                   <span>
@@ -210,11 +248,15 @@ export default function EstateReview() {
               ))}
             </div>
             <div className="places" aria-hidden="true">
-              {places.map((p) => (
+              {places.filter((p) => !(upright && p.landscapeOnly)).map((p) => (
                 <span
                   key={p.label}
-                  className={`place ${p.center ? "is-center" : ""} ${p.strong ? "is-strong" : ""}`}
-                  style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                  className={`place ${(upright && p.up ? p.up.center : p.center) ? "is-center" : ""} ${p.strong ? "is-strong" : ""}`}
+                  style={
+                    upright && p.up
+                      ? { left: `${p.up.left}%`, top: `${p.up.top}%` }
+                      : at(p.x, p.y, upright)
+                  }
                 >
                   {p.label}
                 </span>

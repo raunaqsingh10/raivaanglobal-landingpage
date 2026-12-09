@@ -491,6 +491,11 @@ svg.layer {
   white-space: nowrap;
   z-index: 1;
 }
+.finding.is-flipped {
+  flex-direction: row-reverse;
+  padding: 4px 0 4px 10px;
+  transform: translate(calc(-100% + 11px), -50%);
+}
 .finding small {
   display: block;
   font-size: 0.6875rem;
@@ -577,7 +582,7 @@ svg.layer {
 
 /* ------------------------------------------------------------- methodology */
 .methodology {
-  padding-block: clamp(96px, 11vw, 160px);
+  padding-block: clamp(80px, 8vw, 120px);
   background: var(--ink-2);
   border-block: 1px solid var(--rule);
 }
@@ -658,6 +663,10 @@ svg.layer {
 }
 
 /* ----------------------------------------------------------------- clients */
+/* The band above already carries its own padding: keep the gap to one step. */
+.methodology + .clients {
+  padding-top: clamp(64px, 6vw, 96px);
+}
 .clients-heading h2 {
   max-width: 15em;
 }
@@ -684,14 +693,10 @@ svg.layer {
   transform: scale(1.02);
 }
 .client-text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  column-gap: var(--gap);
-  padding-top: 24px;
+  padding-top: 28px;
 }
-.client-text h3 { grid-row: 1 / span 2; }
-.client-text p { margin-bottom: 26px; }
-.client-text .text-link { grid-column: 2; justify-self: start; }
+.client-text h3 { margin-bottom: 14px; }
+.client-text p { max-width: 34rem; margin-bottom: 26px; }
 
 /* -------------------------------------------------------------------- firm */
 .firm-grid {
@@ -1050,6 +1055,24 @@ svg.layer {
 }
 
 /* -------------------------------------------------------------- responsive */
+/* Tablets: the plan takes the full width, the two statements sit side by side. */
+@media (max-width: 1100px) {
+  .review-scroll { height: 240vh; }
+  .review-stage {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 28px;
+  }
+  .review-figure { padding-top: 30px; }
+  .review-canvas { max-height: calc(100svh - 76px - 290px); }
+  .review-legend { justify-content: center; }
+  .review-text {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px var(--gap);
+  }
+  .review-caption { grid-column: 1 / -1; padding-top: 14px; }
+}
+
 @media (max-width: 1023px) {
   .hero {
     min-height: 0;
@@ -1078,16 +1101,6 @@ svg.layer {
   }
   .approach-intro .lede { margin-top: 12px; }
 
-  .review-scroll { height: 240vh; }
-  .review-stage {
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 28px;
-  }
-  .review-canvas { max-height: none; }
-  .review-text { gap: 18px; }
-  .review-text .state { display: grid; }
-  .review-caption { display: none; }
 
   .method-side { margin-top: 32px; }
   .scale-stages { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
@@ -1105,20 +1118,43 @@ svg.layer {
   .hero-film { height: 56svh; margin-bottom: -96px; }
   .hero-description { margin: 24px 0 28px; }
 
-  .review-stage { top: 64px; height: calc(100svh - 64px); gap: 20px; }
+  .review-scroll { height: 210vh; }
+  .review-stage { top: 64px; height: calc(100svh - 64px); gap: 18px; padding-block: 8px; }
+  .review-figure { padding-top: 24px; }
+  .review-canvas,
+  .review-canvas.is-upright {
+    aspect-ratio: 640 / 1000;
+    max-height: calc(100svh - 64px - 210px);
+  }
+  .review-text { grid-template-columns: 1fr; gap: 12px; }
+  .review-text .state { grid-area: 1 / 1; }
+  .review-stage .state-raivan,
+  .review-stage.is-reviewed .state-existing { opacity: 0; }
+  .review-caption { grid-area: 2 / 1; padding-top: 10px; font-size: 0.75rem; }
+  .review-legend {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 6px 20px;
+    margin-top: 14px;
+    font-size: 0.6875rem;
+  }
   .review-divider { top: -22px; }
   .divider-tag { font-size: 0.6875rem; }
   .finding { font-size: 0.625rem; gap: 5px; padding-right: 5px; transform: translate(-8px, -50%); }
+  .finding.is-flipped { padding: 0 0 0 5px; transform: translate(calc(-100% + 8px), -50%); }
   .finding b { width: 16px; height: 16px; font-size: 0.5625rem; }
-  .finding small { display: none; }
+  .finding.is-flipped {
+  flex-direction: row-reverse;
+  padding: 4px 0 4px 10px;
+  transform: translate(calc(-100% + 11px), -50%);
+}
+.finding small { display: none; }
   .place { font-size: 0.5625rem; }
-  .place:not(.is-strong) { display: none; }
-  .review-legend { gap: 8px 16px; margin-top: 16px; font-size: 0.6875rem; }
+  .place.is-strong { font-size: 0.6875rem; }
   .state-statement { font-size: 1.125rem; }
   .state-list { margin-top: 6px; font-size: 0.75rem; }
 
-  .client-text { display: block; }
-  .client-text h3 { margin-bottom: 14px; }
   .scale-stages { grid-template-columns: repeat(2, 1fr); }
   .consultation-button { min-width: 0; width: 100%; }
   .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; }
@@ -1138,4 +1174,10 @@ svg.layer {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* Without motion both statements stay readable, one under the other. */
+@media (max-width: 767px) {
+  .review-scroll.is-static .review-text .state { grid-area: auto; opacity: 1; }
+  .review-scroll.is-static .review-caption { grid-area: auto; }
 }
