@@ -22,3 +22,12 @@ Branch `claude/keen-gates-ijs1tr`. Supersedes V3 (see `REDESIGN_V3.md` for the e
 - Masthead: logo and Contact only.
 - Section numbers and labels removed; each section composed from the left margin (heading left, supporting text right, aligned to a shared baseline).
 - "The RAIVAN difference" is now a pinned before/after: a site plan with the client's existing security (cameras and fields of view, guard posts, patrol route, control room, perimeter sensors). Scrolling sweeps a divider across it, revealing the same estate under RAIVAN's review: an unobserved stretch of wall (Coverage), the gatehouse to control room link (Coordination) and the response route to the service gate (Readiness). Reduced motion shows the reviewed state without pinning.
+
+## V4.2 — Hero film from supplied stills
+
+The hero film is rebuilt from ten stills supplied by the client (`assets/film/stills`), eight of which are used:
+shoulder title → hands on a site plan → the estate from above → closer, with the security layout drawn over it
+(`assets/film/overlay/estate-layout.svg`) and one finding in maroon (`estate-finding.svg`) → camera on the
+boundary wall → main gate and gatehouse → control room → industrial gate. About 15.6 s, quick dips through black
+between shots, the same flicker, grain and vignette as before. Rebuild with `scripts/build-hero-film.sh`.
+Unused alternates: `shoulder-a.jpg`, `shoulder-b.jpg`.

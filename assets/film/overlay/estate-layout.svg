@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000">
+  <!-- Traced over stills/aerial-close.jpg. White: the existing layout. Maroon: one finding. -->
+  <g fill="none" stroke="#f4f2ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Boundary wall and gate -->
+    <path d="M0 1402H940M1440 1402H1548V488" />
+    <path d="M940 1340V1560H1030V1340ZM1345 1340V1560H1440V1340Z" stroke-width="2" opacity=".8" />
+    <path d="M1030 1450H1345" stroke-dasharray="10 10" opacity=".8" />
+    <!-- Residence and gatehouse -->
+    <path d="M300 160L360 84H740V34H945V104H1250V170H840V400H300Z" stroke-width="2" opacity=".85" />
+    <path d="M1170 1000H1510V1280H1170Z" stroke-width="2" opacity=".85" />
+    <!-- Patrol along the drive -->
+    <path d="M1185 1330C1080 1180 960 1030 860 900C760 770 640 640 560 520C520 470 560 420 650 410" stroke-width="2" stroke-dasharray="4 14" opacity=".9" />
+  </g>
+  <!-- Camera fields of view -->
+  <g fill="#f4f2ec" fill-opacity=".1" stroke="#f4f2ec" stroke-opacity=".7" stroke-width="2">
+    <path d="M1392 1330L1060 1000A470 470 0 0 1 1300 870Z" />
+    <path d="M1172 1010L760 780A470 470 0 0 1 940 600Z" />
+    <path d="M640 410L470 780A420 420 0 0 0 860 760Z" />
+  </g>
+  <g fill="#f4f2ec">
+    <circle cx="1392" cy="1330" r="9" /><circle cx="1172" cy="1010" r="9" /><circle cx="640" cy="410" r="9" />
+    <rect x="1310" y="1126" width="28" height="28" />
+  </g>
+  <!-- Registration marks -->
+  <g stroke="#f4f2ec" stroke-width="2" opacity=".6">
+    <path d="M60 80h40M80 60v40M1500 80h40M1520 60v40M60 1900h40M80 1880v40M1500 1900h40M1520 1880v40" />
+  </g>
+</svg>

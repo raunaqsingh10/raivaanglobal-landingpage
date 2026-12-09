@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000">
+  <!-- Finding: a stretch of the east boundary wall that no camera covers. -->
+  <g stroke="#b8445b" stroke-width="6" fill="none">
+    <path d="M1548 520V960" />
+    <path d="M1524 520h48M1524 960h48" stroke-width="3" />
+  </g>
+</svg>
