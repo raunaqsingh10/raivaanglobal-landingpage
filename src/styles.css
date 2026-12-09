@@ -1,0 +1,944 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Instrument Sans Variable";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+@theme {
+  --color-ink: #121411;
+  --color-paper: #ecebe4;
+  --color-muted: #a3a89c;
+  --color-line: #dfe5d01f;
+  --color-regimental: #885465;
+  --font-sans: "Instrument Sans Variable", Arial, sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-paper);
+  background: var(--color-ink);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 105px;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+::selection {
+  color: #faf8f2;
+  background: #704252;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #c394a3;
+  outline-offset: 7px;
+}
+a,
+button {
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    background 0.25s;
+}
+button:active,
+.text-link:active {
+  transform: translateY(1px);
+}
+p {
+  color: #aeb3a6;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(3.3rem, 5.05vw, 5rem);
+  line-height: 1.085;
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: clamp(2.4rem, 3.9vw, 3.5rem);
+  line-height: 1.16;
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.shell {
+  width: min(100% - 128px, 1312px);
+  margin-inline: auto;
+}
+.section-space {
+  padding-block: 112px;
+}
+
+/* The masthead is deliberately independent of the page's content rhythm. */
+.site-header {
+  z-index: 10;
+  background: #121411f5;
+}
+.header-inner {
+  height: 96px;
+  border-bottom: 1px solid var(--color-line);
+}
+.brand {
+  display: inline-grid;
+  gap: 6px;
+  width: max-content;
+  flex-shrink: 0;
+}
+.brand-word {
+  font-size: 1.8rem;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: 0.19em;
+}
+.brand-global {
+  font-size: 0.55rem;
+  line-height: 1;
+  letter-spacing: 0.35em;
+  padding-left: 1px;
+  color: #a1a998;
+}
+.site-header nav,
+.header-contact,
+.menu-toggle {
+  font-size: 0.875rem;
+}
+.site-header nav a {
+  color: #a7af9e;
+  padding-block: 12px;
+}
+.site-header nav a:hover,
+.header-contact:hover {
+  color: #f5f3eb;
+}
+.header-contact {
+  border-bottom: 1px solid #818b77;
+  padding-block: 7px;
+}
+.menu-toggle {
+  min-height: 44px;
+}
+.mobile-nav {
+  padding-block: 10px 25px;
+}
+.mobile-nav:not([hidden]) {
+  display: grid;
+}
+.mobile-nav a {
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.125rem;
+  padding-block: 15px;
+}
+
+/* A composed photographic image unites heritage, planning and place. */
+.hero {
+  gap: clamp(36px, 5vw, 80px);
+  padding-block: 28px 76px;
+}
+.hero-copy {
+  padding-block: 48px;
+}
+.hero-copy h1 {
+  max-width: 650px;
+}
+.hero-description {
+  max-width: 385px;
+  margin-top: 32px;
+}
+.hero-copy .text-link {
+  margin-top: 32px;
+}
+.hero-art {
+  isolation: isolate;
+  height: clamp(540px, calc(100svh - 175px), 760px);
+  background: #080a09;
+}
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: scene-arrive 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.text-link {
+  display: inline-block;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding-block: 10px;
+  border-bottom: 1px solid #737c68;
+  color: #e4e7db;
+  text-align: left;
+}
+.text-link:hover {
+  border-color: #c9d0be;
+  color: #f8f8f2;
+}
+
+/* Explanation before atmosphere: one environment, two complementary roles. */
+.approach {
+  padding-top: 86px;
+  border-top: 1px solid var(--color-line);
+}
+.approach-intro h2 {
+  max-width: 690px;
+}
+.approach-intro > p {
+  padding-top: 6px;
+  max-width: 440px;
+}
+.assurance-sequence {
+  margin-top: 62px;
+}
+.assurance-figure {
+  border: 1px solid #d9e2c723;
+  padding: 28px 42px 26px;
+  background: #151813;
+}
+.assurance-stages {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding-bottom: 21px;
+  font-size: 0.8125rem;
+  color: #afb7a4;
+}
+.assurance-with {
+  color: #f2dfdf;
+}
+.assurance-track,
+.assurance-progress {
+  position: absolute;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #dfe5d01f;
+}
+.assurance-progress {
+  background: #c89aaa;
+  transform-origin: left center;
+}
+.assurance-layout {
+  gap: 58px;
+  padding-block: 28px 30px;
+}
+.estate-visual {
+  max-width: 580px;
+  width: 100%;
+  margin-inline: auto;
+}
+.estate-plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #77836a;
+}
+.plan-gardens {
+  opacity: 0.45;
+}
+.plan-building {
+  color: #e0dccb;
+}
+.plan-systems {
+  stroke: #828f73;
+}
+.review-layer {
+  color: #d3a2b0;
+}
+.review-frame {
+  opacity: 0.65;
+}
+.review-notes {
+  color: #efc3d0;
+  letter-spacing: 0.015em;
+}
+.security-elements {
+  font-size: 0.8125rem;
+  color: #a7b399;
+  margin-top: 7px;
+}
+.assurance-explanation {
+  padding-block: 12px;
+}
+.assurance-statement {
+  font-size: clamp(1.5rem, 2.35vw, 2rem);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: #eeede5;
+  max-width: 365px;
+}
+.assurance-existing,
+.assurance-future {
+  display: inline;
+}
+.assurance-future strong {
+  font-weight: 600;
+  color: #f5d9df;
+  letter-spacing: 0.015em;
+}
+.role-detail {
+  font-size: 0.75rem;
+  margin-top: 24px;
+  color: #bcc5af;
+}
+.assurance-figure figcaption {
+  border-top: 1px solid var(--color-line);
+  padding-top: 20px;
+  font-size: 0.8125rem;
+  color: #98a58a;
+}
+
+/* A catalogue figure, rather than a score or a performance claim. */
+.methodology {
+  padding-block: 6px 100px;
+  border-bottom: 1px solid var(--color-line);
+}
+.method-grid {
+  column-gap: 100px;
+  align-items: end;
+}
+.audit-number {
+  font-size: clamp(7rem, 14.8vw, 13rem);
+  line-height: 0.85;
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  margin-left: -0.035em;
+}
+.audit-caption {
+  max-width: 290px;
+  margin-top: 26px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.method-summary {
+  max-width: 385px;
+}
+.method-summary > p:first-child {
+  color: #c4cbb9;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.method-summary .text-link {
+  margin-top: 18px;
+}
+.method-summary .method-note {
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #8c9980;
+  margin-top: 22px;
+}
+.method-stages {
+  margin-top: 58px;
+}
+.method-stages li {
+  font-size: 0.875rem;
+  color: #a8b699;
+  padding-top: 17px;
+  border-top: 1px solid #7e8c6c5c;
+}
+
+.clients-heading {
+  max-width: 830px;
+}
+.client-stories {
+  margin-top: 65px;
+  display: grid;
+  gap: 100px;
+}
+.client-copy {
+  max-width: 410px;
+  padding-block: 20px;
+}
+.client-copy h3 {
+  font-size: 2.125rem;
+}
+.client-copy p {
+  margin-top: 23px;
+  font-size: 1rem;
+}
+.client-copy .text-link {
+  margin-top: 24px;
+}
+.client-image {
+  height: clamp(390px, 39vw, 550px);
+  background: #1c2118;
+}
+.client-image img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.client-private img {
+  object-position: 50% 49%;
+}
+.client-enterprise {
+  grid-template-columns: 1.3fr 1fr;
+}
+.client-enterprise .client-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.client-enterprise .client-image {
+  grid-column: 1;
+  grid-row: 1;
+}
+.client-enterprise img {
+  object-position: 50% 52%;
+}
+@media (hover: hover) {
+  .client-image:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.firm {
+  padding-top: 96px;
+  border-top: 1px solid var(--color-line);
+}
+.firm h2 {
+  max-width: 900px;
+}
+.firm-writing {
+  margin-top: 39px;
+}
+.firm-body p + p {
+  margin-top: 19px;
+}
+.firm-writing p {
+  font-size: 1rem;
+}
+.confidentiality {
+  max-width: 420px;
+  padding-left: 29px;
+  border-left: 1px solid #6b775c70;
+}
+.confidentiality h3 {
+  font-size: 1.375rem;
+  line-height: 1.4;
+  max-width: 340px;
+  letter-spacing: -0.025em;
+}
+.confidentiality p {
+  margin-top: 17px;
+}
+.firm-image {
+  aspect-ratio: 2.55;
+  margin-top: 53px;
+  background: #24271f;
+}
+.firm-image img {
+  object-position: center 50%;
+}
+
+/* The invitation belongs to the same world as the rest of the page. */
+.contact {
+  border-top: 1px solid var(--color-line);
+}
+.contact-inner {
+  padding-block: 94px 104px;
+}
+.contact h2 {
+  font-size: clamp(2.7rem, 4.55vw, 4.25rem);
+  line-height: 1.15;
+}
+.contact p {
+  max-width: 375px;
+  margin-top: 27px;
+  font-size: 1rem;
+}
+.contact-action {
+  padding-bottom: 5px;
+}
+.consultation-button {
+  display: inline-block;
+  max-width: 100%;
+  border-bottom: 1px solid #7d896c;
+  color: #e9ede0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-align: left;
+  padding-block: 13px;
+}
+.consultation-button:hover {
+  color: #fbfcf6;
+  border-color: #dce3cf;
+}
+.footer {
+  border-top: 1px solid var(--color-line);
+  padding-top: 35px;
+}
+.footer-top {
+  border: 0;
+  padding-bottom: 22px;
+}
+.brand-footer .brand-word {
+  font-size: 1.5rem;
+}
+.brand-footer .brand-global {
+  font-size: 0.5rem;
+}
+.footer nav {
+  color: #99a68a;
+  font-size: 0.8125rem;
+}
+.footer a:hover,
+.footer button:hover {
+  color: #eef1e7;
+}
+.footer-bottom {
+  padding-block: 16px 30px;
+}
+.footer-bottom p {
+  color: #818f72;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.skip-link {
+  position: fixed;
+  left: 20px;
+  top: -100px;
+  z-index: 30;
+  color: #121411;
+  background: #ecebe4;
+  padding: 14px 20px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.detail-dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0 0 0 auto;
+  width: min(640px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  padding: 0;
+  background: #191e15;
+  color: var(--color-paper);
+  overscroll-behavior: contain;
+}
+.detail-dialog[open] {
+  animation: panel-arrive 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.detail-dialog::backdrop {
+  background: #090d07bd;
+  backdrop-filter: blur(4px);
+}
+.dialog-content {
+  padding: 35px 48px 45px;
+}
+.dialog-brand {
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  color: #b9c4ac;
+}
+.dialog-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff27;
+}
+.dialog-close:hover {
+  background: #ffffff08;
+}
+.dialog-content h2 {
+  font-size: 2.8rem;
+}
+.dialog-body > p + p {
+  margin-top: 22px;
+}
+.dialog-body > .consultation-button {
+  margin-top: 35px;
+}
+.dialog-stages li {
+  padding-block: 17px;
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 20px;
+}
+.dialog-stages h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.dialog-stages p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.dialog-body .fine-print,
+.dialog-foot {
+  font-size: 0.75rem;
+  color: #97a888;
+  line-height: 1.8;
+}
+.preview-label {
+  font-size: 0.75rem;
+  color: #bdc9af;
+  border: 1px solid #6e7e5b;
+  padding: 6px 10px;
+  margin-bottom: 25px;
+}
+@keyframes scene-arrive {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes panel-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 1800px) {
+  .hero {
+    padding-block: 38px 90px;
+  }
+}
+@media (max-width: 1199px) {
+  .shell {
+    width: calc(100% - 88px);
+  }
+  .hero {
+    gap: 40px;
+  }
+  h1 {
+    font-size: clamp(3rem, 5.1vw, 4rem);
+  }
+  .assurance-layout {
+    gap: 35px;
+  }
+  .assurance-figure {
+    padding-inline: 30px;
+  }
+  .method-grid {
+    column-gap: 50px;
+  }
+  .client-story {
+    column-gap: 55px;
+  }
+}
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .hero-art {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 5.4vw, 3.4rem);
+  }
+  .hero-description {
+    font-size: 1rem;
+    margin-top: 25px;
+  }
+  .hero-copy .text-link {
+    margin-top: 22px;
+  }
+  .section-space {
+    padding-block: 90px;
+  }
+  .assurance-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .assurance-statement {
+    font-size: 1.5rem;
+  }
+  .assurance-figure {
+    padding-inline: 26px;
+  }
+  .security-elements {
+    gap: 20px;
+    font-size: 0.75rem;
+  }
+  .client-story {
+    gap: 35px;
+  }
+  .client-copy p {
+    font-size: 0.9375rem;
+  }
+  .client-copy h3 {
+    font-size: 1.875rem;
+  }
+  .client-image {
+    height: 470px;
+  }
+  .confidentiality {
+    padding-left: 22px;
+  }
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 92px;
+  }
+  .shell {
+    width: calc(100% - 44px);
+  }
+  .header-inner {
+    height: 78px;
+  }
+  .brand-word {
+    font-size: 1.55rem;
+  }
+  .brand-global {
+    font-size: 0.5rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 33px;
+    padding-block: 43px 65px;
+  }
+  .hero-copy {
+    padding-block: 0;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 10.5vw, 3.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    max-width: 550px;
+    text-wrap: balance;
+  }
+  .hero-description {
+    margin-top: 27px;
+    max-width: 440px;
+    line-height: 1.75;
+  }
+  .hero-copy .text-link {
+    margin-top: 21px;
+  }
+  .hero-art {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .text-link {
+    font-size: 0.875rem;
+  }
+  .section-space {
+    padding-block: 65px;
+  }
+  h2 {
+    font-size: clamp(2rem, 8.1vw, 3.2rem);
+    line-height: 1.18;
+  }
+  p {
+    font-size: 1rem;
+  }
+  .approach-intro > p {
+    padding-top: 0;
+  }
+  .assurance-sequence {
+    margin-top: 35px;
+  }
+  .assurance-figure {
+    padding: 18px 18px 20px;
+  }
+  .assurance-stages {
+    font-size: 0.75rem;
+    padding-bottom: 16px;
+  }
+  .assurance-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 19px 24px;
+  }
+  .estate-plan {
+    width: calc(100% + 14px);
+    margin-inline: -7px;
+  }
+  .security-elements {
+    font-size: 0.6875rem;
+    gap: 26px;
+    margin-top: 6px;
+  }
+  .assurance-explanation {
+    padding: 0;
+  }
+  .assurance-statement {
+    font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+    line-height: 1.4;
+    max-width: 450px;
+  }
+  .role-detail {
+    font-size: 0.6875rem;
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+  .assurance-figure figcaption {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    padding-top: 16px;
+  }
+  .methodology {
+    padding-block: 8px 65px;
+  }
+  .audit-number {
+    font-size: clamp(6rem, 28vw, 11rem);
+  }
+  .audit-caption {
+    max-width: 275px;
+    margin-top: 24px;
+  }
+  .method-summary {
+    max-width: 450px;
+  }
+  .method-summary > p:first-child {
+    font-size: 1rem;
+  }
+  .method-stages {
+    margin-top: 36px;
+  }
+  .method-stages li {
+    padding-top: 13px;
+    font-size: 0.8125rem;
+  }
+  .client-stories {
+    margin-top: 35px;
+    gap: 60px;
+  }
+  .client-story,
+  .client-enterprise {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .client-copy,
+  .client-enterprise .client-copy {
+    grid-column: auto;
+    grid-row: auto;
+    padding: 0;
+    max-width: 480px;
+  }
+  .client-image,
+  .client-enterprise .client-image {
+    grid-column: auto;
+    grid-row: auto;
+    order: -1;
+    height: auto;
+    aspect-ratio: 1.12;
+  }
+  .client-copy h3 {
+    font-size: 1.75rem;
+  }
+  .client-copy p {
+    margin-top: 18px;
+    font-size: 1rem;
+  }
+  .client-copy .text-link {
+    margin-top: 20px;
+  }
+  .firm-writing {
+    margin-top: 28px;
+  }
+  .confidentiality {
+    padding: 0;
+    border: 0;
+    margin-top: 3px;
+    max-width: 460px;
+  }
+  .confidentiality h3 {
+    font-size: 1.25rem;
+  }
+  .firm-image {
+    margin-top: 33px;
+    aspect-ratio: 1.25;
+  }
+  .firm-image img {
+    object-position: right center;
+  }
+  .contact-inner {
+    padding-block: 65px 70px;
+    gap: 27px;
+  }
+  .contact h2 {
+    font-size: clamp(2.4rem, 9.5vw, 3.5rem);
+  }
+  .contact p {
+    margin-top: 24px;
+  }
+  .consultation-button {
+    font-size: 1rem;
+  }
+  .footer {
+    padding-top: 30px;
+  }
+  .footer-top {
+    row-gap: 26px;
+    padding-bottom: 14px;
+  }
+  .footer nav {
+    font-size: 0.8125rem;
+    gap: 24px;
+  }
+  .footer-bottom {
+    row-gap: 12px;
+    padding-block: 15px 28px;
+  }
+  .footer-bottom p {
+    font-size: 0.6875rem;
+  }
+  .dialog-content {
+    padding: 20px 24px 35px;
+  }
+  .dialog-content > div:first-child {
+    margin-bottom: 45px;
+  }
+  .dialog-content h2 {
+    font-size: 2.4rem;
+  }
+  .dialog-stages li {
+    grid-template-columns: 90px 1fr;
+    gap: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
