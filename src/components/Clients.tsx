@@ -1,46 +1,51 @@
-import { copy, images } from "../content";
+import { copy, images, sections } from "../content";
 import type { OpenDialog } from "../content";
-import { TextLink } from "./UI";
+import { Reveal, SectionLabel, TextLink } from "./UI";
+
+const alts = {
+  private: "A secluded private residence in landscaped grounds at dusk",
+  enterprise: "The interior of a large industrial manufacturing facility",
+};
 
 export default function Clients({ openDialog }: { openDialog: OpenDialog }) {
   return (
     <section
       id="clients"
-      className="clients section-space shell"
+      className="clients section-space"
       aria-labelledby="clients-heading"
     >
-      <h2 id="clients-heading" className="clients-heading">
-        {copy.clients.title}
-      </h2>
-      <div className="client-stories">
-        {(["private", "enterprise"] as const).map((kind) => (
-          <article
-            key={kind}
-            className={`client-story client-${kind}`}
-          >
-            <h3 className="client-title">{copy.clients[kind].title}</h3>
-            <figure className="client-image overflow-hidden">
+      <Reveal className="shell clients-intro">
+        <SectionLabel index={sections.clients[0]}>
+          {sections.clients[1]}
+        </SectionLabel>
+        <h2 id="clients-heading" className="display-2">
+          For those who have too much at stake to leave their security{" "}
+          <em>unverified.</em>
+        </h2>
+      </Reveal>
+      <div className="shell client-pair">
+        {(["private", "enterprise"] as const).map((kind, i) => (
+          <Reveal as="article" key={kind} className={`client-card client-${kind}`}>
+            <figure className="client-image">
               <img
                 src={images[kind]}
-                alt={
-                  kind === "private"
-                    ? "A secluded private residence in landscaped grounds at dusk"
-                    : "The interior of a large industrial manufacturing facility"
-                }
+                alt={alts[kind]}
                 width="1122"
                 height="1402"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover"
               />
+              <figcaption aria-hidden="true">
+                <span>{i === 0 ? "I" : "II"}</span>
+                <span>{kind === "private" ? "Private" : "Enterprise"}</span>
+              </figcaption>
             </figure>
-            <div className="client-copy">
-              <p>{copy.clients[kind].body}</p>
-              <TextLink onClick={() => openDialog(kind)}>
-                {copy.clients[kind].action}
-              </TextLink>
-            </div>
-          </article>
+            <h3 className="client-title">{copy.clients[kind].title}</h3>
+            <p>{copy.clients[kind].body}</p>
+            <TextLink onClick={() => openDialog(kind)}>
+              {copy.clients[kind].action}
+            </TextLink>
+          </Reveal>
         ))}
       </div>
     </section>

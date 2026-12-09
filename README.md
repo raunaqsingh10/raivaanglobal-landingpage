@@ -11,7 +11,11 @@ npm run dev
 
 `npm run build` checks TypeScript and builds `dist/`. `npm run preview` serves the production bundle. The supplied HTML remains in `reference.html`, outside the production bundle.
 
-## Current design refinement
+## Redesign V3
+
+See [docs/REDESIGN_V3.md](docs/REDESIGN_V3.md) for the redesign on `claude/keen-gates-ijs1tr`, with screenshots in `docs/qa/redesign-v3/`.
+
+## Previous design refinement
 
 The completed page is preserved on `main` at `f9df24b`. The new work is isolated on `codex/raivan-design-v2` in the sibling `Raivan Global Design V2` worktree. The retired refinement branches were removed after their working files were archived outside the repository in `../RAIVAN Design Archives/`. No remote is configured; no merge or deployment is included.
 

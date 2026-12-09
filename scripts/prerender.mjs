@@ -11,7 +11,6 @@ try {
   await build({
     root,
     logLevel: "warn",
-    ssr: { noExternal: ["gsap"] },
     build: {
       ssr: "src/entry-server.tsx",
       outDir: temporary,
