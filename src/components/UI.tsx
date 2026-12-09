@@ -62,25 +62,6 @@ export function ConsultationButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-/**
- * Running head in the left margin of each section, as in a printed report:
- * section number above, section name below, aligned to the first line.
- */
-export function RunningHead({
-  index,
-  children,
-}: {
-  index?: string;
-  children: ReactNode;
-}) {
-  return (
-    <p className="running-head">
-      {index && <span className="running-index">{index}</span>}
-      <span className="running-name">{children}</span>
-    </p>
-  );
-}
-
 /** Adds `is-visible` once the element scrolls into view. */
 export function useReveal<T extends HTMLElement>(threshold = 0.2) {
   const ref = useRef<T>(null);

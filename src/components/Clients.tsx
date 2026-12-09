@@ -1,6 +1,6 @@
-import { copy, images, sections } from "../content";
+import { copy, images } from "../content";
 import type { OpenDialog } from "../content";
-import { Reveal, RunningHead, TextLink } from "./UI";
+import { Reveal, TextLink } from "./UI";
 
 const alts = {
   private: "A secluded private residence in landscaped grounds at dusk",
@@ -9,13 +9,10 @@ const alts = {
 
 export default function Clients({ openDialog }: { openDialog: OpenDialog }) {
   return (
-    <section id="clients" className="clients section" aria-labelledby="clients-heading">
-      <div className="shell grid-12">
-        <RunningHead index={sections.clients[0]}>{sections.clients[1]}</RunningHead>
-        <Reveal className="clients-heading">
-          <h2 id="clients-heading">{copy.clients.title}</h2>
-        </Reveal>
-      </div>
+    <section id="clients" className="clients" aria-labelledby="clients-heading">
+      <Reveal className="shell clients-heading">
+        <h2 id="clients-heading">{copy.clients.title}</h2>
+      </Reveal>
       <div className="shell client-pair">
         {(["private", "enterprise"] as const).map((kind) => (
           <Reveal as="article" key={kind} className="client-card">

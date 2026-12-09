@@ -70,17 +70,6 @@ export const heroFilm = {
   webm: filmWebm,
   smallWebm: filmSmallWebm,
   poster: filmPoster,
-  // Shot boundaries in seconds, used by the progress indicator.
-  shots: [0, 5.6, 10.2, 16],
-} as const;
-
-// Section labels follow the numbered structure in BRIEF.md.
-export const sections = {
-  approach: ["02", "The RAIVAN difference"],
-  methodology: ["", "Our methodology"],
-  clients: ["03", "Who we advise"],
-  firm: ["04", "The firm"],
-  contact: ["05", "Contact"],
 } as const;
 
 // Methodology and advisory details retained from the supplied HTML prototype.

@@ -16,3 +16,9 @@ Branch `claude/keen-gates-ijs1tr`. Supersedes V3 (see `REDESIGN_V3.md` for the e
 ## Before launch
 - Replace concept imagery with authorised photography, especially the shoulder title.
 - The plan drawing is a US Historic American Buildings Survey sheet (public domain). Swap it for an in-house drawing if you prefer.
+
+## V4.1 (feedback round)
+- Hero film shortened to 10.4s (about 35% quicker); the shot markers and pause control are removed. Headline now sits under the masthead.
+- Masthead: logo and Contact only.
+- Section numbers and labels removed; each section composed from the left margin (heading left, supporting text right, aligned to a shared baseline).
+- "The RAIVAN difference" is now a pinned before/after: a site plan with the client's existing security (cameras and fields of view, guard posts, patrol route, control room, perimeter sensors). Scrolling sweeps a divider across it, revealing the same estate under RAIVAN's review: an unobserved stretch of wall (Coverage), the gatehouse to control room link (Coordination) and the response route to the service gate (Readiness). Reduced motion shows the reviewed state without pinning.
