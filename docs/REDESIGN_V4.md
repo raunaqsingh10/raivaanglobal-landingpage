@@ -58,3 +58,17 @@ one unobserved stretch of wall in maroon → a wall camera with its field of vie
 a hand tracing a plan in raking light (`assets/planning-light.jpg`) → hands over a site plan → the Special Forces
 shoulder title last, as the signature. About 14.5 s. The gate, gatehouse, control-room and industrial-gate stills are
 no longer in the film (kept in `assets/film/stills` as alternates).
+
+## V4.6 Hero film: drawing in place of the hand shots
+
+- The film is now three beats with slow 1s dissolves (14.8s): the estate at dusk; the
+  close aerial with its layout drawing itself and the gap appearing in maroon, after
+  which the photograph falls away and the analysis continues as linework on black
+  (coverage sweeps, survey ticks, grid, a dimensioned and hatched finding); then the
+  Special Forces shoulder title as the signature.
+- The two hand shots, the wall-camera shot and the dips to black are gone. The
+  brightness flicker is removed; a light vignette and fine static grain remain.
+- Beat 2 is drawn, not photographed: `scripts/film/estate-drawing.html` holds the
+  drawing and its timeline (`window.setT(t)`), and `scripts/film/render-drawing.cjs`
+  renders it frame by frame with Playwright into ffmpeg. `scripts/build-hero-film.sh`
+  calls it, so the build now needs Node with Playwright as well as ffmpeg.
