@@ -50,3 +50,11 @@ Unused alternates: `shoulder-a.jpg`, `shoulder-b.jpg`.
 - Text links brighten on hover; header Contact gets the same drawn underline; scrolled header uses a soft blur.
 - Client and firm photographs graded down slightly so they sit with the film.
 - Link-preview tags and `public/og-image.jpg` (1200×630). Make `og:image` absolute once the domain is known.
+
+## V4.5 — Assurance, not guarding
+
+The film now shows RAIVAN's work rather than the security it examines: the estate at dusk → its layout traced, with
+one unobserved stretch of wall in maroon → a wall camera with its field of view traced and the wall behind it marked →
+a hand tracing a plan in raking light (`assets/planning-light.jpg`) → hands over a site plan → the Special Forces
+shoulder title last, as the signature. About 14.5 s. The gate, gatehouse, control-room and industrial-gate stills are
+no longer in the film (kept in `assets/film/stills` as alternates).
