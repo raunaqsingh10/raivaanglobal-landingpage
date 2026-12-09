@@ -72,3 +72,10 @@ no longer in the film (kept in `assets/film/stills` as alternates).
   drawing and its timeline (`window.setT(t)`), and `scripts/film/render-drawing.cjs`
   renders it frame by frame with Playwright into ffmpeg. `scripts/build-hero-film.sh`
   calls it, so the build now needs Node with Playwright as well as ffmpeg.
+
+## V4.7 The shoulder title moves to the firm section
+
+- The hero film no longer ends on the Special Forces shoulder: it is the estate and its
+  drawn analysis only (12.8s), holding on the finished finding before fading out.
+- The shoulder title now illustrates "Special Forces experience. A culture of
+  discretion." (`assets/firm-shoulder.jpg`, 4:5), replacing the hand-on-drawing image.

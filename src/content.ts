@@ -3,8 +3,8 @@ import filmSmall from "../assets/film/hero-film-720.mp4";
 import filmWebm from "../assets/film/hero-film.webm";
 import filmSmallWebm from "../assets/film/hero-film-720.webm";
 import filmPoster from "../assets/film/hero-poster.jpg";
-import planning from "../assets/raivan-planning-v5.jpg";
-import planningSmall from "../assets/raivan-planning-v5-small.jpg";
+import shoulder from "../assets/firm-shoulder.jpg";
+import shoulderSmall from "../assets/firm-shoulder-small.jpg";
 import privateImage from "../assets/private.webp";
 import enterpriseImage from "../assets/enterprise.webp";
 
@@ -60,10 +60,10 @@ export const copy = {
 export const images = {
   private: privateImage,
   enterprise: enterpriseImage,
-  planning: { src: planning, small: planningSmall, width: 1254, height: 1254 },
+  shoulder: { src: shoulder, small: shoulderSmall, width: 1122, height: 1402 },
 } as const;
 
-// Hero film: shoulder title, aerial estate, survey plan (scripts/build-hero-film.sh).
+// Hero film: the estate from above, then its drawn analysis (scripts/build-hero-film.sh).
 export const heroFilm = {
   src: film,
   small: filmSmall,

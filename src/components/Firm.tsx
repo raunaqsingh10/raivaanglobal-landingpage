@@ -7,12 +7,12 @@ export default function Firm() {
       <div className="shell firm-grid">
         <Reveal as="figure" className="firm-image">
           <img
-            src={images.planning.src}
-            srcSet={`${images.planning.small} 800w, ${images.planning.src} ${images.planning.width}w`}
-            sizes="(max-width: 1023px) 100vw, 46vw"
-            alt="An adviser's hand rests on a folded architectural drawing, with room dimensions, doors and a staircase visible in the close study"
-            width={images.planning.width}
-            height={images.planning.height}
+            src={images.shoulder.src}
+            srcSet={`${images.shoulder.small} 800w, ${images.shoulder.src} ${images.shoulder.width}w`}
+            sizes="(max-width: 1023px) 100vw, 40vw"
+            alt="The Special Forces shoulder title on a dark field uniform, in low light"
+            width={images.shoulder.width}
+            height={images.shoulder.height}
             loading="lazy"
             decoding="async"
           />

@@ -743,7 +743,7 @@ svg.layer {
 }
 .firm-image {
   margin: 0;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--surface);
 }
