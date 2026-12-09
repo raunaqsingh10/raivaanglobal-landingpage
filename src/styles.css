@@ -333,7 +333,7 @@ h3 {
 }
 .review-canvas {
   position: relative;
-  aspect-ratio: 1000 / 680;
+  aspect-ratio: 1000 / 640;
   max-height: calc(100svh - 76px - 140px);
   margin-inline: auto;
 }
@@ -380,110 +380,126 @@ svg.layer {
   opacity: 1;
 }
 
-/* Drawing */
-.plan path,
-.plan rect,
-.plan circle {
-  fill: none;
-  stroke: var(--paper);
-  vector-effect: non-scaling-stroke;
-}
-.plan-wall { stroke-width: 1.6; }
-.plan-solid * { stroke-width: 1.1; }
-.plan-soft, .plan-soft * { opacity: 0.45; }
-.plan-faint, .plan-faint * { opacity: 0.2; }
-.security * {
-  vector-effect: non-scaling-stroke;
-}
-.cones path {
-  fill: #e9e6df14;
-  stroke: #e9e6df2e;
-}
-.cams circle {
-  fill: var(--ink);
-  stroke: var(--paper);
-  stroke-width: 1.2;
-}
-.patrol {
-  fill: none;
-  stroke: #e9e6df73;
-  stroke-dasharray: 2 6;
-}
-.sensors path {
-  stroke: #e9e6df80;
-}
-.posts rect {
-  fill: var(--ink);
-  stroke: var(--paper);
-  stroke-width: 1.2;
-}
-.post-dot {
-  fill: var(--paper);
-}
-.dimmed {
-  opacity: 0.32;
-}
-.dimmed .cones path {
-  fill: none;
-}
+/* Drawing: site plan */
+.plan *,
+.security *,
 .review * {
   vector-effect: non-scaling-stroke;
 }
-.review-cones path {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 0.8;
-  stroke-dasharray: 3 3;
+.p-lane,
+.p-road { fill: #141412; }
+.p-roadline { stroke: #e9e6df33; stroke-dasharray: 14 12; }
+.p-ground { fill: #10110e; }
+.p-tree { fill: #1a1c17; stroke: #e9e6df1f; }
+.p-paving { fill: #1b1b19; stroke: #e9e6df2e; }
+.p-planting { fill: #1a1c17; stroke: #e9e6df26; }
+.p-building { fill: #22221f; stroke: #e9e6dfb3; stroke-width: 1.2; }
+.p-interior { fill: none; stroke: #e9e6df2e; }
+.p-pool { fill: #1a2226; stroke: #e9e6df4d; }
+.p-wall { fill: none; stroke: var(--paper); stroke-width: 2.2; }
+.p-gate { fill: none; stroke: var(--paper); stroke-width: 1.2; }
+
+/* Drawing: existing security */
+.cones path {
+  fill: #e9e6df17;
+  stroke: #e9e6df26;
 }
+.patrol {
+  fill: none;
+  stroke: #e9e6df8c;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 6;
+}
+.cam {
+  fill: var(--bright);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.post {
+  fill: var(--bright);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.control {
+  fill: var(--ink);
+  stroke: var(--bright);
+  stroke-width: 1.4;
+}
+.control-dot { fill: var(--bright); }
+
+/* Drawing: the review */
+.dimmed { opacity: 0.38; }
+.dimmed .cones { display: none; }
 #hatch path {
+  stroke: var(--maroon-line);
+  stroke-width: 1.4;
+}
+.f-zone {
+  fill: url(#hatch);
   stroke: var(--maroon-line);
   stroke-width: 1.2;
 }
-.review-gap {
-  fill: url(#hatch);
-  stroke: var(--maroon-line);
-}
-.review-dim {
-  stroke: #e9e6df99;
-}
-.review-link,
-.review-route {
+.f-line {
   fill: none;
   stroke: var(--bright);
-  stroke-width: 1.3;
+  stroke-width: 1.6;
 }
-.review-link {
-  stroke-dasharray: 8 5;
-}
-.review-break {
+.f-dashed { stroke-dasharray: 8 6; }
+.f-break {
   stroke: var(--maroon-line);
-  stroke-width: 2;
+  stroke-width: 2.4;
 }
-.review-arrow {
-  fill: none;
+.f-tick {
   stroke: var(--bright);
-  stroke-width: 1.3;
-}
-.review-frame {
-  fill: none;
-  stroke: var(--paper);
   stroke-width: 1;
+  opacity: 0.6;
 }
+.f-node {
+  fill: var(--ink);
+  stroke: var(--bright);
+  stroke-width: 1.6;
+}
+
+/* Place names sit above both layers so the plan reads the same either side. */
+.places {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.place {
+  position: absolute;
+  transform: translateY(-50%);
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.place.is-center { transform: translate(-50%, -50%); }
+.place.is-strong { color: var(--paper); font-size: 0.75rem; }
+
 .finding {
   position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   transform: translate(-11px, -50%);
-  padding-right: 8px;
+  padding: 4px 10px 4px 0;
   font-size: 0.75rem;
+  line-height: 1.25;
   color: var(--bright);
-  background: #0a0a09d9;
+  background: #0a0a09e6;
   white-space: nowrap;
+  z-index: 1;
+}
+.finding small {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--body);
 }
 .finding b {
   display: grid;
   place-items: center;
+  flex: none;
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -510,11 +526,10 @@ svg.layer {
   display: inline-block;
   flex: none;
 }
-.lg-cam { width: 9px; height: 9px; border: 1px solid var(--paper); border-radius: 50%; }
-.lg-post { width: 9px; height: 9px; border: 1px solid var(--paper); }
+.lg-cam { width: 16px; height: 12px; background: radial-gradient(circle at 3px 6px, var(--bright) 2.5px, transparent 3px), linear-gradient(90deg, #e9e6df33, #e9e6df0a); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.lg-post { width: 9px; height: 9px; background: var(--bright); }
 .lg-route { width: 18px; border-top: 1px dashed #e9e6df99; }
-.lg-control { width: 10px; height: 10px; border: 1px solid var(--paper); background: radial-gradient(var(--paper) 30%, transparent 34%); }
-.lg-sensor { width: 1px; height: 8px; background: var(--paper); }
+.lg-control { width: 10px; height: 10px; border: 1px solid var(--bright); background: radial-gradient(var(--bright) 30%, transparent 34%); }
 
 .review-text {
   display: grid;
@@ -1095,6 +1110,9 @@ svg.layer {
   .divider-tag { font-size: 0.6875rem; }
   .finding { font-size: 0.625rem; gap: 5px; padding-right: 5px; transform: translate(-8px, -50%); }
   .finding b { width: 16px; height: 16px; font-size: 0.5625rem; }
+  .finding small { display: none; }
+  .place { font-size: 0.5625rem; }
+  .place:not(.is-strong) { display: none; }
   .review-legend { gap: 8px 16px; margin-top: 16px; font-size: 0.6875rem; }
   .state-statement { font-size: 1.125rem; }
   .state-list { margin-top: 6px; font-size: 0.75rem; }
