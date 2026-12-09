@@ -16,9 +16,9 @@ export default function Clients({ openDialog }: { openDialog: OpenDialog }) {
         {(["private", "enterprise"] as const).map((kind) => (
           <article
             key={kind}
-            className={`client-story client-${kind} grid items-center gap-9 md:grid-cols-[1fr_1.3fr] lg:gap-24`}
+            className={`client-story client-${kind}`}
           >
-              <h3 className="client-title">{copy.clients[kind].title}</h3>
+            <h3 className="client-title">{copy.clients[kind].title}</h3>
             <figure className="client-image overflow-hidden">
               <img
                 src={images[kind]}
@@ -34,12 +34,12 @@ export default function Clients({ openDialog }: { openDialog: OpenDialog }) {
                 className="h-full w-full object-cover"
               />
             </figure>
-              <div className="client-copy">
-                <p>{copy.clients[kind].body}</p>
-                <TextLink onClick={() => openDialog(kind)}>
-                  {copy.clients[kind].action}
-                </TextLink>
-              </div>
+            <div className="client-copy">
+              <p>{copy.clients[kind].body}</p>
+              <TextLink onClick={() => openDialog(kind)}>
+                {copy.clients[kind].action}
+              </TextLink>
+            </div>
           </article>
         ))}
       </div>

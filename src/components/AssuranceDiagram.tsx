@@ -158,7 +158,7 @@ export default function AssuranceDiagram() {
             trigger: figure,
             start: pin ? `top ${top}px` : "top 58%",
             end: pin
-              ? () => `+=${Math.min(400, Math.round(window.innerHeight * 0.42))}`
+              ? () => `+=${Math.min(180, Math.round(window.innerHeight * 0.2))}`
               : "bottom 76%",
             pin: pin ? figure : false,
             scrub: 0.35,

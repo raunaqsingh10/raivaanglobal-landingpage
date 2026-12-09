@@ -21,24 +21,27 @@ export default function DetailDialog({
   openDialog: OpenDialog;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const isOpen = kind !== null;
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (kind && !dialog.open) dialog.showModal();
     if (kind) {
       dialog.scrollTop = 0;
-      dialog.querySelector<HTMLButtonElement>(".dialog-close")?.focus();
+      dialog
+        .querySelector<HTMLButtonElement>(".dialog-close")
+        ?.focus({ preventScroll: true });
     }
     if (!kind && dialog.open) dialog.close();
   }, [kind]);
   useEffect(() => {
-    if (!kind) return;
+    if (!isOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [kind]);
+  }, [isOpen]);
   return (
     <dialog
       ref={ref}
@@ -75,7 +78,7 @@ export default function DetailDialog({
     >
       {kind && (
         <div className="dialog-content">
-          <div className="mb-16 flex items-center justify-between gap-6">
+          <header className="dialog-header flex items-center justify-between gap-6">
             <Wordmark className="dialog-brand" />
             <button
               type="button"
@@ -86,7 +89,7 @@ export default function DetailDialog({
             >
               <XIcon size={25} weight="light" aria-hidden="true" />
             </button>
-          </div>
+          </header>
           <h2 id="detail-title">{titles[kind]}</h2>
           <div className="dialog-body mt-8">
             {kind === "methodology" && (

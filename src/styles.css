@@ -19,6 +19,7 @@
 }
 
 :root {
+  --color-hero: #090b0a;
   --color-bright: #faf9f3;
   --color-surface: #191d18;
   --color-image-ground: #151914;
@@ -51,6 +52,7 @@ html {
   scroll-padding-top: 105px;
   scrollbar-color: var(--color-control-line) var(--color-ink);
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
@@ -135,7 +137,7 @@ h3 {
 /* The masthead is deliberately independent of the page's content rhythm. */
 .site-header {
   z-index: 10;
-  background: #090b0a;
+  background: var(--color-hero);
 }
 .header-inner {
   height: 96px;
@@ -175,8 +177,8 @@ h3 {
   min-height: calc(var(--art-height) + 96px);
   gap: clamp(36px, 5vw, 80px);
   padding-block: 28px 68px;
-  background: #090b0a;
-  box-shadow: 0 0 0 100vmax #090b0a;
+  background: var(--color-hero);
+  box-shadow: 0 0 0 100vmax var(--color-hero);
   clip-path: inset(0 -100vmax);
 }
 .hero-copy {
@@ -420,10 +422,10 @@ h3 {
   background: var(--color-folio);
 }
 .method-heading {
-  font-size: 1rem;
+  font-size: 1.375rem;
   line-height: 1.5;
   letter-spacing: 0;
-  margin-bottom: 42px;
+  margin-bottom: 40px;
 }
 .method-grid {
   column-gap: 80px;
@@ -473,72 +475,71 @@ h3 {
   outline-color: var(--color-folio-accent);
 }
 .method-stages {
-  margin-top: 48px;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-folio-rule);
   gap: 28px 24px;
 }
 .method-stages li {
   min-width: 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-folio-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .stage-index {
   display: block;
   color: var(--color-folio-accent);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 .method-stages h3 {
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   line-height: 1.4;
   letter-spacing: -0.015em;
 }
-.method-stages p {
-  margin-top: 9px;
-  color: var(--color-folio-body);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-
+/* Two parallel advisory paths: the same hierarchy, equal photographic weight. */
 .clients-heading {
   max-width: 830px;
 }
 .client-stories {
-  margin-top: 65px;
+  margin-top: 56px;
   display: grid;
-  gap: 88px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
 }
 .client-story {
-  grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
-  grid-template-areas: ". image" "title image" "body image" ". image";
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "title" "image" "body";
   row-gap: 24px;
+  min-width: 0;
 }
 .client-title {
   grid-area: title;
-  max-width: 410px;
-  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+}
+.client-image {
+  grid-area: image;
+  aspect-ratio: 3 / 2;
+  background: var(--color-image-ground);
 }
 .client-copy {
   grid-area: body;
-  max-width: 410px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 56ch;
 }
 .client-copy p {
   font-size: 1rem;
+  flex: 1;
 }
 .client-copy .text-link {
   margin-top: 24px;
 }
-.client-image {
-  grid-area: image;
-  height: clamp(390px, 36vw, 510px);
-  background: var(--color-image-ground);
-}
 .client-private img {
   object-position: 50% 49%;
-}
-.client-enterprise {
-  grid-template-columns: 1.3fr 1fr;
-  grid-template-areas: "image ." "image title" "image body" "image .";
 }
 .client-enterprise img {
   object-position: 50% 52%;
@@ -706,6 +707,15 @@ h3 {
 .dialog-content {
   padding: 35px 48px 45px;
 }
+.dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-surface);
+  margin: -35px -48px 40px;
+  padding: 28px 48px 20px;
+  border-bottom: 1px solid var(--color-rule);
+}
 .brand-mark.dialog-brand {
   width: 144px;
 }
@@ -754,14 +764,6 @@ h3 {
   padding: 6px 10px;
   margin-bottom: 25px;
 }
-@keyframes scene-arrive {
-  from {
-    opacity: 0.25;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @keyframes panel-arrive {
   from {
     opacity: 0;
@@ -809,9 +811,6 @@ h3 {
   }
   .method-grid {
     column-gap: 50px;
-  }
-  .client-story {
-    column-gap: 55px;
   }
 }
 @media (max-width: 1023px) {
@@ -862,8 +861,27 @@ h3 {
     padding-block: 90px;
   }
   .assurance-layout {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .assurance-explanation {
+    padding: 0;
+  }
+  .assurance-statement {
+    max-width: 600px;
+  }
+  .review-notes {
+    display: none;
+  }
+  .assessment-key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    margin-block: 12px;
+    color: var(--color-accent-light);
+    font-size: 0.8125rem;
+    line-height: 1.6;
   }
   .assurance-statement {
     font-size: 1.5rem;
@@ -875,17 +893,11 @@ h3 {
     gap: 20px;
     font-size: 0.75rem;
   }
-  .client-story {
-    column-gap: 35px;
-  }
   .client-copy p {
     font-size: 0.9375rem;
   }
   .client-title {
     font-size: 1.875rem;
-  }
-  .client-image {
-    height: 470px;
   }
   .firm {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
@@ -992,18 +1004,8 @@ h3 {
     width: calc(100% + 14px);
     margin-inline: -7px;
   }
-  .review-notes {
-    display: none;
-  }
   .assessment-key {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 16px;
-    margin-block: 12px;
-    color: var(--color-accent-light);
     font-size: 0.75rem;
-    line-height: 1.6;
   }
   .security-elements {
     font-size: 0.6875rem;
@@ -1053,20 +1055,14 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 26px 22px;
   }
-  .method-stages li {
-    padding-top: 13px;
-  }
-  .stage-index {
-    margin-bottom: 10px;
-  }
   .client-stories {
     margin-top: 35px;
-    gap: 60px;
+    gap: 56px;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .client-story,
-  .client-enterprise {
+  .client-story {
     grid-template-columns: 1fr;
-    grid-template-rows: none;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas: "title" "image" "body";
     row-gap: 24px;
   }
@@ -1134,8 +1130,9 @@ h3 {
   .dialog-content {
     padding: 20px 24px 35px;
   }
-  .dialog-content > div:first-child {
-    margin-bottom: 45px;
+  .dialog-header {
+    margin: -20px -24px 32px;
+    padding: 20px 24px 16px;
   }
   .dialog-content h2 {
     font-size: 2.4rem;
@@ -1155,21 +1152,11 @@ h3 {
     gap: 8px 20px;
   }
   .method-stages {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
   }
-  .method-stages li {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    column-gap: 10px;
-  }
-  .stage-index {
-    grid-row: 1 / 3;
-    margin: 3px 0 0;
-  }
-  .method-stages p {
-    grid-column: 2;
-    margin-top: 5px;
+  .method-stages h3 {
+    font-size: 1.125rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

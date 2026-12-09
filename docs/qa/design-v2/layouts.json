@@ -1,0 +1,298 @@
+[
+  {
+    "clientColumns": "276px",
+    "count": 6,
+    "headingFont": "36px",
+    "height": 568,
+    "keyVisible": "flex",
+    "overflow": false,
+    "scrollWidth": 320,
+    "sections": [
+      {
+        "height": 728,
+        "id": "hero"
+      },
+      {
+        "height": 1070,
+        "id": "approach"
+      },
+      {
+        "height": 829,
+        "id": "methodology"
+      },
+      {
+        "height": 1632,
+        "id": "clients"
+      },
+      {
+        "height": 1178,
+        "id": "firm"
+      },
+      {
+        "height": 424,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "none",
+    "width": 320
+  },
+  {
+    "clientColumns": "331px",
+    "count": 6,
+    "headingFont": "39.375px",
+    "height": 812,
+    "keyVisible": "flex",
+    "overflow": false,
+    "scrollWidth": 375,
+    "sections": [
+      {
+        "height": 763,
+        "id": "hero"
+      },
+      {
+        "height": 1080,
+        "id": "approach"
+      },
+      {
+        "height": 825,
+        "id": "methodology"
+      },
+      {
+        "height": 1609,
+        "id": "clients"
+      },
+      {
+        "height": 1139,
+        "id": "firm"
+      },
+      {
+        "height": 396,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "none",
+    "width": 375
+  },
+  {
+    "clientColumns": "346px",
+    "count": 6,
+    "headingFont": "40.95px",
+    "height": 844,
+    "keyVisible": "flex",
+    "overflow": false,
+    "scrollWidth": 390,
+    "sections": [
+      {
+        "height": 781,
+        "id": "hero"
+      },
+      {
+        "height": 1094,
+        "id": "approach"
+      },
+      {
+        "height": 828,
+        "id": "methodology"
+      },
+      {
+        "height": 1607,
+        "id": "clients"
+      },
+      {
+        "height": 1126,
+        "id": "firm"
+      },
+      {
+        "height": 396,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "none",
+    "width": 390
+  },
+  {
+    "clientColumns": "320.797px 320.812px",
+    "count": 6,
+    "headingFont": "41.472px",
+    "height": 1024,
+    "keyVisible": "flex",
+    "overflow": false,
+    "scrollWidth": 768,
+    "sections": [
+      {
+        "height": 931,
+        "id": "hero"
+      },
+      {
+        "height": 1248,
+        "id": "approach"
+      },
+      {
+        "height": 684,
+        "id": "methodology"
+      },
+      {
+        "height": 875,
+        "id": "clients"
+      },
+      {
+        "height": 792,
+        "id": "firm"
+      },
+      {
+        "height": 482,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "none",
+    "width": 768
+  },
+  {
+    "clientColumns": "442.406px 442.406px",
+    "count": 6,
+    "headingFont": "52.224px",
+    "height": 768,
+    "keyVisible": "none",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "sections": [
+      {
+        "height": 689,
+        "id": "hero"
+      },
+      {
+        "height": 1116,
+        "id": "approach"
+      },
+      {
+        "height": 647,
+        "id": "methodology"
+      },
+      {
+        "height": 988,
+        "id": "clients"
+      },
+      {
+        "height": 704,
+        "id": "firm"
+      },
+      {
+        "height": 389,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "inline",
+    "width": 1024
+  },
+  {
+    "clientColumns": "544px 544px",
+    "count": 6,
+    "headingFont": "64.64px",
+    "height": 800,
+    "keyVisible": "none",
+    "overflow": false,
+    "scrollWidth": 1280,
+    "sections": [
+      {
+        "height": 721,
+        "id": "hero"
+      },
+      {
+        "height": 1105,
+        "id": "approach"
+      },
+      {
+        "height": 613,
+        "id": "methodology"
+      },
+      {
+        "height": 1057,
+        "id": "clients"
+      },
+      {
+        "height": 693,
+        "id": "firm"
+      },
+      {
+        "height": 416,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "inline",
+    "width": 1280
+  },
+  {
+    "clientColumns": "620px 620px",
+    "count": 6,
+    "headingFont": "72.72px",
+    "height": 900,
+    "keyVisible": "none",
+    "overflow": false,
+    "scrollWidth": 1440,
+    "sections": [
+      {
+        "height": 816,
+        "id": "hero"
+      },
+      {
+        "height": 1126,
+        "id": "approach"
+      },
+      {
+        "height": 639,
+        "id": "methodology"
+      },
+      {
+        "height": 1164,
+        "id": "clients"
+      },
+      {
+        "height": 761,
+        "id": "firm"
+      },
+      {
+        "height": 433,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "inline",
+    "width": 1440
+  },
+  {
+    "clientColumns": "620px 620px",
+    "count": 6,
+    "headingFont": "80px",
+    "height": 1080,
+    "keyVisible": "none",
+    "overflow": false,
+    "scrollWidth": 1920,
+    "sections": [
+      {
+        "height": 848,
+        "id": "hero"
+      },
+      {
+        "height": 1126,
+        "id": "approach"
+      },
+      {
+        "height": 639,
+        "id": "methodology"
+      },
+      {
+        "height": 1164,
+        "id": "clients"
+      },
+      {
+        "height": 760,
+        "id": "firm"
+      },
+      {
+        "height": 438,
+        "id": "contact"
+      }
+    ],
+    "svgNotes": "inline",
+    "width": 1920
+  }
+]
