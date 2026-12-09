@@ -40,3 +40,13 @@ Unused alternates: `shoulder-a.jpg`, `shoulder-b.jpg`.
 - Tablets (≤1100 px): plan full width, statements side by side, caption below.
 - Client cards: heading above paragraph instead of two narrow columns.
 - One step of space between the methodology band and the clients section.
+
+## V4.4 — Finish pass
+
+- Fixed: the detail panel's entrance animation referenced an undefined easing token and never ran; stage numbers in the
+  methodology panel referenced an undefined colour; the whole dialog stylesheet was duplicated.
+- Fine print (`--quiet`) lifted to about 5:1 contrast for legibility.
+- Consultation button: taller, more generous, arrow moves on hover and focus; maroon hover retained as one of the rare accents.
+- Text links brighten on hover; header Contact gets the same drawn underline; scrolled header uses a soft blur.
+- Client and firm photographs graded down slightly so they sit with the film.
+- Link-preview tags and `public/og-image.jpg` (1200×630). Make `og:image` absolute once the domain is known.

@@ -25,7 +25,7 @@
   --paper: #e9e6df;
   --bright: #f4f2ec;
   --body: #9e9c95;
-  --quiet: #6c6b66;
+  --quiet: #82807a;
   --rule: #e9e6df17;
   --rule-strong: #e9e6df33;
   /* Parachute regiment maroon. Used rarely: the review findings, the
@@ -33,6 +33,7 @@
   --maroon: #6b1d2c;
   --maroon-line: #a3384e;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(20px, 4.4vw, 64px);
   --gap: clamp(16px, 1.7vw, 24px);
 
@@ -148,6 +149,10 @@ h3 {
   padding-bottom: 7px;
   font-size: 0.9375rem;
   color: var(--paper);
+  transition: color 0.3s;
+}
+.text-link:hover {
+  color: var(--bright);
 }
 .text-link::after {
   content: "";
@@ -178,19 +183,32 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
-  min-width: 300px;
-  padding: 19px 22px 19px 24px;
+  gap: 48px;
+  min-width: 320px;
+  min-height: 60px;
+  padding: 0 24px 0 26px;
   color: var(--ink);
   background: var(--paper);
   font-size: 0.9375rem;
+  letter-spacing: 0.005em;
   transition:
-    background 0.35s,
-    color 0.35s;
+    background 0.45s var(--ease),
+    color 0.45s var(--ease);
+}
+.consultation-button svg {
+  flex: none;
+  transition: transform 0.45s var(--ease);
 }
 .consultation-button:hover {
   background: var(--maroon);
   color: var(--bright);
+}
+.consultation-button:hover svg,
+.consultation-button:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+.consultation-button:focus-visible {
+  outline-offset: 4px;
 }
 .consultation-button:active {
   transform: translateY(1px);
@@ -220,8 +238,10 @@ h3 {
     border-color 0.4s;
 }
 .site-header.is-scrolled {
-  background: #0a0a09f2;
+  background: #0a0a09d9;
   border-bottom-color: var(--rule);
+  -webkit-backdrop-filter: blur(14px) saturate(0.8);
+  backdrop-filter: blur(14px) saturate(0.8);
 }
 .header-inner {
   display: flex;
@@ -237,13 +257,29 @@ h3 {
   height: auto;
 }
 .header-contact {
+  position: relative;
   font-size: 0.8125rem;
   color: var(--paper);
   padding-block: 8px;
   transition: color 0.25s;
 }
+.header-contact::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
 .header-contact:hover {
   color: var(--bright);
+}
+.header-contact:hover::after {
+  transform: scaleX(1);
 }
 
 /* -------------------------------------------------------------------- hero */
@@ -686,7 +722,7 @@ svg.layer {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.94) saturate(0.92);
+  filter: brightness(0.9) saturate(0.78) contrast(1.04);
   transition: transform 1.6s var(--ease);
 }
 .client-card:hover .client-image img {
@@ -715,6 +751,7 @@ svg.layer {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(0.92) saturate(0.85);
 }
 .firm-text {
   display: flex;
@@ -894,128 +931,8 @@ svg.layer {
   content: counter(stage, decimal-leading-zero);
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
-  color: var(--maroon-light);
-}
-.dialog-stages h3 {
-  font-size: 1rem;
-  line-height: 1.5;
-  margin: 0;
-}
-.dialog-stages p {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  margin: 0;
-}
-.dialog-body .fine-print,
-.dialog-foot {
-  font-size: 0.75rem;
   color: var(--quiet);
-  line-height: 1.8;
-}
-.preview-label {
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--body);
-  border: 1px solid var(--rule-strong);
-  padding: 6px 10px;
-  margin-bottom: 25px;
-}
-
-
-/* ------------------------------------------------------------------ dialog */
-.skip-link {
-  position: fixed;
-  left: 20px;
-  top: -100px;
-  z-index: 30;
-  color: var(--ink);
-  background: var(--paper);
-  padding: 14px 20px;
-}
-.skip-link:focus {
-  top: 12px;
-}
-.detail-dialog {
-  position: fixed;
-  inset: 0 0 0 auto;
-  margin: 0 0 0 auto;
-  width: min(600px, 100%);
-  height: 100dvh;
-  max-height: 100dvh;
-  max-width: 100%;
-  border: 0;
-  border-left: 1px solid var(--rule);
-  padding: 0;
-  background: var(--surface);
-  color: var(--paper);
-  overscroll-behavior: contain;
-}
-.detail-dialog[open] {
-  animation: panel-arrive 0.5s var(--ease-out) both;
-}
-.detail-dialog::backdrop {
-  background: #050605c4;
-  backdrop-filter: blur(4px);
-}
-.dialog-content {
-  padding: 28px 48px 45px;
-}
-.dialog-header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--surface);
-  margin: -28px -48px 48px;
-  padding: 24px 48px 20px;
-  border-bottom: 1px solid var(--rule);
-}
-.brand-mark.dialog-brand {
-  width: 112px;
-}
-.dialog-close {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--rule-strong);
-  transition: background 0.3s;
-}
-.dialog-close:hover {
-  background: #ece8df0d;
-}
-.dialog-content h2 {
-  font-size: clamp(2.1rem, 3.4vw, 2.75rem);
-  font-weight: 300;
-  font-stretch: 112%;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  color: var(--bright);
-  margin: 0;
-}
-.dialog-body > p + p {
-  margin-top: 22px;
-}
-.dialog-body > .consultation-button {
-  margin-top: 35px;
-}
-.dialog-stages {
-  list-style: none;
-  padding: 0;
-  counter-reset: stage;
-}
-.dialog-stages li {
-  counter-increment: stage;
-  padding-block: 18px;
-  border-top: 1px solid var(--rule);
-  display: grid;
-  grid-template-columns: 34px 110px 1fr;
-  gap: 16px;
-  align-items: baseline;
-}
-.dialog-stages li::before {
-  content: counter(stage, decimal-leading-zero);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  color: var(--maroon-light);
+  font-variant-numeric: tabular-nums;
 }
 .dialog-stages h3 {
   font-size: 1rem;
