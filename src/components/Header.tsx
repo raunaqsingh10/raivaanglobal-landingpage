@@ -26,8 +26,11 @@ export default function Header() {
               {label}
             </a>
           ))}
+          <a href="#contact" className="header-contact">
+            Contact
+          </a>
         </nav>
-        <a href="#contact" className="header-contact">
+        <a href="#contact" className="header-contact header-contact-mobile">
           Contact
         </a>
       </div>

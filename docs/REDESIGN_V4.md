@@ -1,0 +1,18 @@
+# RAIVAN — Redesign V4
+
+Branch `claude/keen-gates-ijs1tr`. Supersedes V3 (see `REDESIGN_V3.md` for the earlier direction). All 26 approved passages unchanged.
+
+## Feedback addressed
+- **Typography read as AI-generated.** The serif with italic emphasis is gone. One family throughout: **Archivo**, a grotesk with a width axis. Headings use a slightly expanded light cut, which echoes the wide RAIVAN wordmark. Body text is set at normal width. No tracked-out labels, no italic tricks.
+- **Images must look real.** Back to the original photographs (private residence, industrial interior, hand on the drawing), with no regrading. The badge-bearing images are not used anywhere.
+- **Hero as a film.** `assets/film/hero-film.*` is built by `scripts/build-hero-film.sh` from three shots: the curved Special Forces shoulder title, the aerial estate (map), then a real survey plan registering over the same estate. It has slow camera moves, film grain, vignette and irregular low-level flicker, a 16s loop, and a pause control. Reduced motion shows the still poster. MP4 and WebM versions, with a lighter 720p cut for phones.
+- **Maroon, rarely.** Beyond the shoulder title in the film, maroon appears only as the small mark beside RAIVAN in Fig. 1, the consultation button hover and text selection.
+
+## System
+- A 12-column report grid. Each section opens with a hairline and a margin running head (number and section name), with content from column 4, like a printed advisory report.
+- Fig. 1 is a technical drawing: You → RAIVAN → Your existing security. Connections are dashed (unexamined) below RAIVAN and solid above it.
+- Methodology is set like a specification sheet: 4,174 at display size over a measured scale divided into the six stages.
+
+## Before launch
+- Replace concept imagery with authorised photography, especially the shoulder title.
+- The plan drawing is a US Historic American Buildings Survey sheet (public domain). Swap it for an in-house drawing if you prefer.

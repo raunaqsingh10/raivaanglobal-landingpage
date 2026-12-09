@@ -62,8 +62,11 @@ export function ConsultationButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-/** Small numbered section label: "02 — The RAIVAN difference". */
-export function SectionLabel({
+/**
+ * Running head in the left margin of each section, as in a printed report:
+ * section number above, section name below, aligned to the first line.
+ */
+export function RunningHead({
   index,
   children,
 }: {
@@ -71,9 +74,9 @@ export function SectionLabel({
   children: ReactNode;
 }) {
   return (
-    <p className="section-label">
-      {index && <span className="section-index">{index}</span>}
-      <span>{children}</span>
+    <p className="running-head">
+      {index && <span className="running-index">{index}</span>}
+      <span className="running-name">{children}</span>
     </p>
   );
 }

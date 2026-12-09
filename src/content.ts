@@ -1,10 +1,12 @@
-import heroImage from "../assets/v2/hero-session.webp";
-import heroSmall from "../assets/v2/hero-session-small.webp";
-import firmImage from "../assets/v2/firm-folio.webp";
-import firmSmall from "../assets/v2/firm-folio-small.webp";
-import privateImage from "../assets/v2/private.webp";
-import enterpriseImage from "../assets/v2/enterprise.webp";
-import aerialImage from "../assets/v2/aerial.webp";
+import film from "../assets/film/hero-film.mp4";
+import filmSmall from "../assets/film/hero-film-720.mp4";
+import filmWebm from "../assets/film/hero-film.webm";
+import filmSmallWebm from "../assets/film/hero-film-720.webm";
+import filmPoster from "../assets/film/hero-poster.jpg";
+import planning from "../assets/raivan-planning-v5.jpg";
+import planningSmall from "../assets/raivan-planning-v5-small.jpg";
+import privateImage from "../assets/private.webp";
+import enterpriseImage from "../assets/enterprise.webp";
 
 // Working approved copy from BRIEF.md. Keep wording and punctuation verbatim.
 export const copy = {
@@ -58,15 +60,24 @@ export const copy = {
 export const images = {
   private: privateImage,
   enterprise: enterpriseImage,
-  aerial: aerialImage,
-  hero: { src: heroImage, small: heroSmall, width: 1672, height: 941 },
-  firm: { src: firmImage, small: firmSmall, width: 1600, height: 793 },
+  planning: { src: planning, small: planningSmall, width: 1254, height: 1254 },
+} as const;
+
+// Hero film: shoulder title, aerial estate, survey plan (scripts/build-hero-film.sh).
+export const heroFilm = {
+  src: film,
+  small: filmSmall,
+  webm: filmWebm,
+  smallWebm: filmSmallWebm,
+  poster: filmPoster,
+  // Shot boundaries in seconds, used by the progress indicator.
+  shots: [0, 5.6, 10.2, 16],
 } as const;
 
 // Section labels follow the numbered structure in BRIEF.md.
 export const sections = {
   approach: ["02", "The RAIVAN difference"],
-  methodology: ["", "Methodology"],
+  methodology: ["", "Our methodology"],
   clients: ["03", "Who we advise"],
   firm: ["04", "The firm"],
   contact: ["05", "Contact"],

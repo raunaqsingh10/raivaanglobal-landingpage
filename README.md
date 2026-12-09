@@ -11,6 +11,10 @@ npm run dev
 
 `npm run build` checks TypeScript and builds `dist/`. `npm run preview` serves the production bundle. The supplied HTML remains in `reference.html`, outside the production bundle.
 
+## Redesign V4
+
+See [docs/REDESIGN_V4.md](docs/REDESIGN_V4.md); screenshots in `docs/qa/redesign-v4/`. Rebuild the hero film with `scripts/build-hero-film.sh` (needs ffmpeg).
+
 ## Redesign V3
 
 See [docs/REDESIGN_V3.md](docs/REDESIGN_V3.md) for the redesign on `claude/keen-gates-ijs1tr`, with screenshots in `docs/qa/redesign-v3/`.
