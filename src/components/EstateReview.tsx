@@ -1,46 +1,42 @@
 import { useEffect, useRef, useState } from "react";
+import estate from "../../assets/estate-review.webp";
+import estateSmall from "../../assets/estate-review-small.webp";
 
 /*
- * Fig. — the same estate seen twice. Left of the divider: the client's
- * existing security, complete and sophisticated. Right of it: the same
- * arrangements under RAIVAN's independent review. Scrolling moves the
- * divider across the plan. A schematic, never a purported client assessment.
+ * Fig. — the estate from the hero film, seen twice. Left of the divider: the
+ * client's existing security, drawn over the photograph. Right of it: the same
+ * arrangements under RAIVAN's independent review, with three findings on real
+ * places. Scrolling moves the divider across. A schematic over a concept image,
+ * never a purported client assessment.
+ *
+ * Drawing coordinates are pixels of the photograph (1600 × 2000), the same
+ * geometry as scripts/film/estate-response.html.
  */
 
-type Camera = [x: number, y: number, dir: number, range: number, spread: number];
-// Field-of-view wedges. The north wall between the residence and the service
-// gate is deliberately left outside every wedge: finding 1.
+const W = 1600;
+const H = 2000;
+
+type Camera = [x: number, y: number, dir: number, spread: number, range: number];
+// The east wall between y 520 and 960 lies outside every field: finding 1.
 const cameras: Camera[] = [
-  [68, 552, -50, 210, 60],
-  [932, 552, 230, 210, 60],
-  [68, 58, 62, 190, 50],
-  [548, 508, 205, 130, 70],
-  [330, 172, 195, 150, 64],
-  [670, 172, 22, 170, 64],
+  [1392, 1330, -118, 34, 470],
+  [1172, 1010, -135, 31, 470],
+  [640, 410, 86, 57, 420],
+  [985, 1352, 100, 50, 300],
 ];
 const rad = (d: number) => (d * Math.PI) / 180;
-const cone = ([x, y, dir, r, spread]: Camera) => {
+const cone = ([x, y, dir, spread, r]: Camera) => {
   const a = rad(dir - spread / 2);
   const b = rad(dir + spread / 2);
   return `M${x} ${y}L${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}A${r} ${r} 0 0 1 ${(x + r * Math.cos(b)).toFixed(1)} ${(y + r * Math.sin(b)).toFixed(1)}Z`;
 };
-/** The estate, reduced to what the story needs: walls, gates and buildings. */
-function Plan() {
+
+/** The boundary: wall, gate pillars and the main gate. */
+function Boundary() {
   return (
     <g className="plan">
-      <rect className="p-lane" x="0" y="0" width="1000" height="32" />
-      <rect className="p-road" x="0" y="584" width="1000" height="56" />
-      <path className="p-roadline" d="M0 612H1000" />
-      <rect className="p-ground" x="60" y="50" width="880" height="510" />
-      {/* Drive and forecourt */}
-      <path className="p-paving" d="M478 560V462A44 44 0 0 1 456 424A44 44 0 1 1 544 424A44 44 0 0 1 522 462V560Z" />
-      <circle className="p-planting" cx="500" cy="420" r="16" />
-      {/* Buildings */}
-      <path className="p-building" d="M330 170H670V330H560V384H440V330H330Z" />
-      <rect className="p-building" x="546" y="500" width="56" height="44" />
-      {/* Boundary wall, main gate (south) and service gate (north) */}
-      <path className="p-wall" d="M470 560H60V50H800M840 50H940V560H530" />
-      <path className="p-gate" d="M470 560l18-14M530 560l-18-14M800 50l14 16" />
+      <path className="p-wall" d="M0 1402H940M1440 1402H1548V488" />
+      <path className="p-gate" d="M940 1340V1560H1030V1340ZM1345 1340V1560H1440V1340Z" />
     </g>
   );
 }
@@ -54,99 +50,63 @@ function Security() {
           <path key={`${c[0]}-${c[1]}`} d={cone(c)} />
         ))}
       </g>
-      <path className="patrol" d="M304 146H696V408H304Z" />
+      <path className="patrol" d="M1185 1330C1080 1180 960 1030 860 900C760 770 640 640 560 520C520 470 560 420 650 410" />
       {cameras.map(([x, y]) => (
-        <circle key={`${x}-${y}`} className="cam" cx={x} cy={y} r="5.5" />
+        <circle key={`${x}-${y}`} className="cam" cx={x} cy={y} r="12" />
       ))}
-      <rect className="post" x="104" y="104" width="22" height="22" />
-      <rect className="post" x="563" y="511" width="22" height="22" />
-      <rect className="control" x="356" y="286" width="24" height="24" />
-      <circle className="control-dot" cx="368" cy="298" r="4.5" />
+      <rect className="post" x="1318" y="1118" width="44" height="44" />
+      <rect className="control" x="556" y="306" width="48" height="48" />
+      <circle className="control-dot" cx="580" cy="330" r="9" />
     </g>
   );
 }
 
-/** RAIVAN's review: three findings, drawn over the same estate and security. */
+/** RAIVAN's review: three findings on the same estate. */
 function Review() {
   return (
     <g className="review">
       <defs>
-        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <path d="M0 0V8" />
+        <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0V22" />
         </pattern>
       </defs>
-      {/* 1 Blind spot: a stretch of the north wall that no camera sees */}
-      <rect className="f-zone" x="500" y="54" width="436" height="58" />
-      {/* 2 Broken link: gatehouse to control room */}
-      <path className="f-line f-dashed" d="M574 500V470H368V312" />
-      <path className="f-break" d="M358 384l20 10M358 396l20 10" />
-      {/* 3 Slow response: guard post to the service gate */}
-      <path className="f-line" d="M126 126H820V58" />
-      <path className="f-line" d="M811 70l9-14 9 14" />
-      {[200, 280, 360, 440, 520, 600, 680, 760].map((x) => (
-        <path key={x} className="f-tick" d={`M${x} 120v12`} />
+      {/* 1 Blind spot: a stretch of the east wall that no camera sees */}
+      <rect className="f-zone" x="1462" y="520" width="86" height="440" />
+      {/* 2 Broken link: gatehouse to the control room in the house */}
+      <path className="f-line f-dashed" d="M1230 1000V700H580V354" />
+      <path className="f-break" d="M912 676l22 22M940 676l22 22" />
+      {/* 3 Slow response: the long run from the gatehouse to that stretch */}
+      <path className="f-line" d="M1408 1000V560H1440" />
+      <path className="f-line" d="M1424 544l18 16-18 16" />
+      {[920, 840, 760, 680, 600].map((y) => (
+        <path key={y} className="f-tick" d={`M1396 ${y}h24`} />
       ))}
-      <circle className="f-node" cx="115" cy="115" r="7" />
-      <circle className="f-node" cx="574" cy="522" r="7" />
-      <circle className="f-node" cx="368" cy="298" r="7" />
+      <circle className="f-node" cx="1340" cy="1140" r="16" />
+      <circle className="f-node" cx="580" cy="330" r="16" />
     </g>
   );
 }
 
-type Place = {
-  label: string;
-  x: number;
-  y: number;
-  center?: boolean;
-  strong?: boolean;
-  /** Hidden on the upright (phone) plan, where it would run off the edge. */
-  landscapeOnly?: boolean;
-  /** Where the label sits on the upright plan, when the turned spot does not fit. */
-  up?: { left: number; top: number; center?: boolean };
-};
+const pct = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
 
-const places: Place[] = [
-  { label: "Service gate", x: 82, y: 2.6, center: true, up: { left: 84, top: 86.5, center: true } },
-  { label: "Main residence", x: 50, y: 39, center: true, strong: true },
-  { label: "Guard post", x: 11.5, y: 23.4, center: true, up: { left: 70, top: 11.5, center: true } },
-  { label: "Gatehouse", x: 61.5, y: 81.6 },
-  { label: "Control room", x: 39, y: 46.6 },
-  { label: "Main gate", x: 50, y: 95.5, center: true, up: { left: 2, top: 44 } },
+const places = [
+  { label: "Main residence", x: 640, y: 236, strong: true },
+  { label: "Control room", x: 580, y: 398 },
+  { label: "Gatehouse", x: 1340, y: 1236 },
+  { label: "Main gate", x: 1188, y: 1620 },
 ];
 
-// Positions are percentages of the landscape plan. On phones the plan is drawn
-// upright (turned a quarter clockwise), so a point at (x%, y%) moves to
-// (100 - y%, x%); `flip` puts the label on the left of its number there.
 const findings = [
-  { n: 1, label: "Blind spot", note: "Part of the north wall is outside every camera.", x: 54, y: 13, flip: true },
-  { n: 2, label: "Broken link", note: "Gatehouse alerts do not reliably reach the control room.", x: 43.6, y: 73.4 },
-  { n: 3, label: "Slow response", note: "The guard post is too far from the service gate.", x: 22, y: 19.7, flip: true },
+  { n: 1, label: "Blind spot", note: "A stretch of the east wall is outside every camera.", x: 1505, y: 900, flip: true },
+  { n: 2, label: "Broken link", note: "Gatehouse alerts do not reliably reach the control room.", x: 760, y: 700 },
+  { n: 3, label: "Slow response", note: "That stretch is the furthest run from the gatehouse.", x: 1408, y: 640, flip: true },
 ];
-
-const at = (x: number, y: number, upright: boolean) =>
-  upright ? { left: `${100 - y}%`, top: `${x}%` } : { left: `${x}%`, top: `${y}%` };
-
-/** Phones get the plan upright so it can fill the screen. */
-function useUpright() {
-  const [upright, setUpright] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const sync = () => setUpright(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-  return upright;
-}
 
 export default function EstateReview() {
   const outer = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [reviewed, setReviewed] = useState(false);
   const [static_, setStatic] = useState(false);
-  const upright = useUpright();
-  const viewBox = upright ? "0 0 640 1000" : "0 0 1000 640";
-  const turn = upright ? "translate(640 0) rotate(90)" : undefined;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -189,55 +149,54 @@ export default function EstateReview() {
     };
   }, []);
 
+  const photo = (
+    <img
+      className="review-photo"
+      src={estate}
+      srcSet={`${estateSmall} 720w, ${estate} 1200w`}
+      sizes="(max-width: 767px) 92vw, 44vw"
+      alt=""
+      width={1200}
+      height={1500}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+
   return (
     <div ref={outer} className={`review-scroll ${static_ ? "is-static" : ""}`}>
-      <div
-        ref={stage}
-        className={`review-stage shell ${reviewed ? "is-reviewed" : ""}`}
-      >
+      <div ref={stage} className={`review-stage shell ${reviewed ? "is-reviewed" : ""}`}>
         <figure
           className="review-figure"
-          aria-label="An estate and its existing security: cameras, guard posts, a patrol route and a control room. Under RAIVAN's independent review, the same arrangements show a blind spot on the north wall, a broken link between gatehouse and control room, and a slow response from the guard post to the service gate."
+          aria-label="A private estate from above, with its existing security drawn on: cameras and their fields of view, a guard post in the gatehouse, a patrol route along the drive and a control room in the house. Under RAIVAN's independent review, the same estate shows a stretch of the east wall that no camera sees, alerts from the gatehouse that do not reliably reach the control room, and a slow response to that stretch of wall."
         >
-          <div className={`review-canvas ${upright ? "is-upright" : ""}`}>
-            <svg className="layer layer-existing" viewBox={viewBox} aria-hidden="true">
-              <g transform={turn}>
-                <Plan />
+          <div className="review-canvas">
+            <div className="layer layer-existing" aria-hidden="true">
+              {photo}
+              <svg viewBox={`0 0 ${W} ${H}`}>
+                <Boundary />
                 <Security />
-              </g>
-            </svg>
+              </svg>
+            </div>
             <div className="layer layer-review" aria-hidden="true">
-              <svg viewBox={viewBox}>
-                <g transform={turn}>
-                  <g className="dimmed">
-                    <Plan />
-                    <Security />
-                  </g>
-                  <Review />
+              {photo}
+              <svg viewBox={`0 0 ${W} ${H}`}>
+                <g className="dimmed">
+                  <Boundary />
+                  <Security />
                 </g>
+                <Review />
               </svg>
               {findings.map((f) => (
-                <span
-                  key={f.n}
-                  className={`finding ${upright && f.flip ? "is-flipped" : ""}`}
-                  style={at(f.x, f.y, upright)}
-                >
+                <span key={f.n} className={`finding ${f.flip ? "is-flipped" : ""}`} style={pct(f.x, f.y)}>
                   <b>{f.n}</b>
                   <span>{f.label}</span>
                 </span>
               ))}
             </div>
             <div className="places" aria-hidden="true">
-              {places.filter((p) => !(upright && p.landscapeOnly)).map((p) => (
-                <span
-                  key={p.label}
-                  className={`place ${(upright && p.up ? p.up.center : p.center) ? "is-center" : ""} ${p.strong ? "is-strong" : ""}`}
-                  style={
-                    upright && p.up
-                      ? { left: `${p.up.left}%`, top: `${p.up.top}%` }
-                      : at(p.x, p.y, upright)
-                  }
-                >
+              {places.map((p) => (
+                <span key={p.label} className={`place is-center ${p.strong ? "is-strong" : ""}`} style={pct(p.x, p.y)}>
                   {p.label}
                 </span>
               ))}
@@ -249,7 +208,7 @@ export default function EstateReview() {
           </div>
           <ul className="review-legend" aria-label="Existing arrangements shown">
             <li><i className="lg-cam" />Cameras and field of view</li>
-            <li><i className="lg-post" />Guard posts</li>
+            <li><i className="lg-post" />Guard post</li>
             <li><i className="lg-route" />Patrol route</li>
             <li><i className="lg-control" />Control room</li>
           </ul>
@@ -277,9 +236,7 @@ export default function EstateReview() {
               ))}
             </ol>
           </div>
-          <p className="review-caption">
-            Complementary responsibilities. One shared interest: yours.
-          </p>
+          <p className="review-caption">Complementary responsibilities. One shared interest: yours.</p>
         </div>
       </div>
     </div>
