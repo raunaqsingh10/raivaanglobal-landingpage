@@ -5,123 +5,168 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 // A schematic of an environment, never a scored or purported client assessment.
-function EstatePlan() {
+// Both panels draw the same site so the only difference is RAIVAN's layer.
+const cameras = [
+  { at: [30, 24], cone: "M30 24 108 50 56 100Z" },
+  { at: [370, 24], cone: "M370 24 292 50 344 100Z" },
+  { at: [30, 256], cone: "M30 256 108 230 56 180Z" },
+] as const;
+const people = [
+  [88, 140],
+  [178, 214],
+  [236, 246],
+] as const;
+
+function Site() {
   return (
-    <svg
-      className="estate-plan"
-      viewBox="0 0 640 400"
-      fill="none"
-      role="img"
-      aria-labelledby="estate-plan-title estate-plan-desc"
-    >
-      <title id="estate-plan-title">
-        An estate and its existing security arrangements
-      </title>
-      <desc id="estate-plan-desc">
-        A house, grounds, access routes and security systems. An independent
-        assessment brings coverage, coordination and readiness into focus across
-        the same arrangements.
-      </desc>
-      <g className="plan-perimeter" stroke="currentColor" strokeWidth="1.2">
-        <path d="M62 45h516v305H357m-60 0H62V45" />
-        <path d="M74 57h492v281H357m-60 0H74V57" opacity=".4" />
-        <path d="M297 350v-37h60v37m-30-37V267m-15 46V267m30 46V267" />
-        <path d="M327 267h83V137h-22m-61 130H184V137h19" opacity=".5" />
+    <g className="site">
+      <g className="site-structure" stroke="currentColor" strokeWidth="1.2">
+        <path d="M182 262H22V18h356v244H218" />
+        <path d="M182 254v16m36-16v16" />
+        <path d="M193 262v-66m14 66v-66" opacity=".45" />
+        <rect x="136" y="86" width="128" height="110" />
+        <path d="M136 142h60m0-56v110m0-44h68" opacity=".5" />
+        <g opacity=".35">
+          <circle cx="66" cy="196" r="12" />
+          <circle cx="330" cy="140" r="14" />
+          <circle cx="112" cy="232" r="9" />
+        </g>
       </g>
-      <g className="plan-building" stroke="currentColor" strokeWidth="1.2">
-        <path d="M202 110h190v151H202V110Z" />
-        <path d="M208 116h178v139H208V116Z" />
-        <path d="M202 167h65m25 0h100M267 110v57m-65 44h65v50m25-94v94m41-94v94m-41-49h100" />
-        <path
-          d="M252 167a15 15 0 0 1 15-15m25 15a15 15 0 0 1 15-15M267 211a15 15 0 0 0-15 15m40-14a15 15 0 0 1 15-15"
-          opacity=".55"
-        />
-        <path
-          d="M213 120h28v12h-28zM213 140h20v20h-20zM345 178h30v20h-30zM345 222h30v20h-30z"
-          opacity=".3"
-        />
-        <path d="M270 122h58v32h-58zM274 126h50v24h-50z" opacity=".4" />
-        <path d="M402 179h67v82h-67zM407 184h57v72h-57z" opacity=".6" />
-        <path d="M410 199h51m-51 12h51m-51 12h51m-51 12h51" opacity=".2" />
-      </g>
-      <g className="plan-gardens" stroke="currentColor" strokeWidth="1">
-        {[
-          [117, 103, 17],
-          [150, 78, 13],
-          [112, 150, 13],
-          [145, 180, 20],
-          [114, 235, 17],
-          [148, 290, 13],
-          [505, 87, 15],
-          [534, 132, 20],
-          [506, 178, 13],
-          [537, 219, 17],
-          [504, 291, 20],
-          [232, 306, 12],
-        ].map(([x, y, r]) => (
+      <path
+        className="site-procedures"
+        d="M104 64h192v148m-62 16H104V64"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeDasharray="4 5"
+        fill="none"
+      />
+      <g className="site-systems">
+        {cameras.map(({ at: [x, y], cone }) => (
           <g key={`${x}-${y}`}>
-            <circle cx={x} cy={y} r={r} />
-            <circle cx={x} cy={y} r={r - 5} opacity=".35" />
+            <path d={cone} fill="currentColor" opacity=".14" />
+            <circle cx={x} cy={y} r="4.5" fill="currentColor" />
           </g>
         ))}
-        <path d="M202 93h190M188 111v150M202 278h85M369 278h23" opacity=".35" />
       </g>
-      <g className="plan-systems" strokeWidth="1.25">
-        <path d="m88 72 37 7-30 30-7-37Zm464 0-37 7 30 30 7-37ZM88 324l37-7-30-30-7 37Zm464 0-37-7 30-30 7 37Z" />
-        <circle cx="88" cy="72" r="3" />
-        <circle cx="552" cy="72" r="3" />
-        <circle cx="88" cy="324" r="3" />
-        <circle cx="552" cy="324" r="3" />
-        <path d="M174 289h16m-8-8v16M458 111h16m-8-8v16M320 285h16m-8-8v16" />
+      <g className="site-people" fill="currentColor">
+        {people.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="5.5" />
+        ))}
       </g>
-      <g className="review-layer">
-        <g className="review-wash" fill="currentColor">
-          <path d="M202 110h190v151H202Z" opacity=".09" />
+    </g>
+  );
+}
+
+function Marker({ x, y, n }: { x: number; y: number; n: number }) {
+  return (
+    <g className="marker">
+      <circle cx={x} cy={y} r="11" />
+      <text x={x} y={y + 4.5} textAnchor="middle">
+        {n}
+      </text>
+    </g>
+  );
+}
+
+function SitePlan({ assessed }: { assessed?: boolean }) {
+  const id = assessed ? "plan-after" : "plan-before";
+  return (
+    <svg
+      className={`site-plan ${assessed ? "is-assessed" : ""}`}
+      viewBox="-14 -14 428 308"
+      fill="none"
+      role="img"
+      aria-labelledby={`${id}-title`}
+    >
+      <title id={`${id}-title`}>
+        {assessed
+          ? "The same site with RAIVAN's independent assessment: how people, systems and procedures work together, a gap in camera coverage that may be overlooked, and the change that closes it."
+          : "A site protected by people, camera systems and a patrol procedure."}
+      </title>
+      <Site />
+      {assessed && (
+        <g className="assessment">
           <path
-            d="m88 72 75 15-61 60Zm464 0-75 15 61 60ZM88 324l75-15-61-60Zm464 0-75-15 61-60Z"
-            opacity=".12"
+            className="assessment-frame"
+            d="M-8 26V-8h34m348 0h34v34m0 236v34h-34m-348 0H-8v-34"
+            stroke="currentColor"
+            strokeWidth="1.6"
           />
-          <path d="M297 313h60v37h-60Z" opacity=".22" />
-        </g>
-        <g className="review-frame" stroke="currentColor" strokeWidth="1.5">
-          <path d="M34 71V19h52m468 0h52v52m0 258v52h-52m-468 0H34v-52" />
-        </g>
-        <g className="review-focus" stroke="currentColor" strokeWidth="1.4">
-          <path d="M195 135v-32h32m141 0h31v32m0 101v32h-31m-141 0h-32v-32" />
-          <path d="m88 72 37 7-30 30-7-37Zm464 0-37 7 30 30 7-37ZM88 324l37-7-30-30-7 37Zm464 0-37-7 30-30 7 37Z" />
-          <path d="M289 324v-19h76v19m-76 15v19h76v-19" />
-        </g>
-        <g
-          className="review-notes"
-          fill="currentColor"
-          fontSize="14"
-          fontFamily="inherit"
-        >
-          <g className="review-note">
+          <g className="assessment-step" data-step="1">
             <path
-              d="M117 92h31V77h20"
+              d="M30 24 88 140l90 74 58 32M30 256l58-116m16-76L88 140"
               stroke="currentColor"
-              strokeWidth="1"
-              fill="none"
+              strokeWidth="1.4"
             />
-            <text x="177" y="81">
-              Coverage
-            </text>
+            <Marker x={60} y={150} n={1} />
           </g>
-          <g className="review-note">
-            <path d="M399 139h24" stroke="currentColor" strokeWidth="1" />
-            <text x="432" y="143">
-              Coordination
-            </text>
+          <g className="assessment-step" data-step="2">
+            <defs>
+              <pattern
+                id="gap-hatch"
+                width="6"
+                height="6"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <path d="M0 0v6" stroke="currentColor" strokeWidth="1.2" />
+              </pattern>
+            </defs>
+            <circle
+              cx="322"
+              cy="212"
+              r="30"
+              fill="url(#gap-hatch)"
+              fillOpacity=".55"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeDasharray="3 4"
+            />
+            <Marker x={290} y={178} n={2} />
           </g>
-          <g className="review-note">
-            <path d="M365 331h24" stroke="currentColor" strokeWidth="1" />
-            <text x="398" y="335">
-              Readiness
-            </text>
+          <g className="assessment-step" data-step="3">
+            <path
+              d="M370 256 294 232 344 180Z"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeDasharray="5 4"
+              fill="currentColor"
+              fillOpacity=".08"
+            />
+            <circle
+              cx="370"
+              cy="256"
+              r="5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              fill="var(--color-surface)"
+            />
+            <Marker x={384} y={226} n={3} />
           </g>
         </g>
-      </g>
+      )}
+    </svg>
+  );
+}
+
+function Glyph({ kind }: { kind: "people" | "systems" | "procedures" }) {
+  return (
+    <svg className="glyph" viewBox="0 0 24 16" aria-hidden="true">
+      {kind === "people" && <circle cx="12" cy="8" r="5" fill="currentColor" />}
+      {kind === "systems" && (
+        <>
+          <path d="M3 3 21 7 9 15Z" fill="currentColor" opacity=".3" />
+          <circle cx="4" cy="4" r="3.2" fill="currentColor" />
+        </>
+      )}
+      {kind === "procedures" && (
+        <path
+          d="M1 8h22"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeDasharray="4 4"
+        />
+      )}
     </svg>
   );
 }
@@ -133,150 +178,107 @@ export default function AssuranceDiagram() {
     const root = sequence.current;
     if (!root) return;
     const media = gsap.matchMedia();
-    let mounted = true;
-
     media.add(
-      {
-        all: "all",
-        reduce: "(prefers-reduced-motion: reduce)",
-        desktop: "(min-width: 1024px)",
-        roomy: "(min-height: 740px)",
-      },
-      (context) => {
-        if (context.conditions?.reduce) return;
-        const figure = root.querySelector<HTMLElement>(".assurance-figure")!;
+      "(prefers-reduced-motion: no-preference)",
+      () => {
         const select = gsap.utils.selector(root);
-        const top = context.conditions?.desktop ? 112 : 96;
-        const fits = figure.offsetHeight < window.innerHeight - top - 24;
-        // A brief desktop pause explains the relationship; phones keep native flow.
-        const pin = Boolean(
-          context.conditions?.desktop && context.conditions?.roomy && fits,
-        );
-        const timeline = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: figure,
-            start: pin ? `top ${top}px` : "top 58%",
-            end: pin
-              ? () => `+=${Math.min(180, Math.round(window.innerHeight * 0.2))}`
-              : "bottom 76%",
-            pin: pin ? figure : false,
-            scrub: 0.35,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
-        });
-
-        // The same environment stays in place; only the independent perspective enters.
-        timeline
-          .fromTo(
-            select(".review-layer"),
-            { opacity: 0 },
-            { opacity: 1, duration: 0.5 },
-            0.2,
+        // The site stays still; RAIVAN's findings arrive one at a time, in
+        // the same order as the numbered list beside them.
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: select(".compare-after")[0],
+              start: "top 72%",
+              once: true,
+            },
+            defaults: { ease: "power2.out" },
+          })
+          .from(select(".assessment-frame"), { opacity: 0, duration: 0.5 })
+          .from(
+            select(".assessment-step"),
+            { opacity: 0, duration: 0.45, stagger: 0.35 },
+            0.25,
           )
-          .fromTo(
-            select(".review-focus"),
-            { opacity: 0 },
-            { opacity: 1, duration: 0.4 },
-            0.35,
-          )
-          .fromTo(
-            select(".review-note"),
-            { opacity: 0, y: 5 },
-            { opacity: 1, y: 0, stagger: 0.1, duration: 0.25 },
-            0.45,
-          )
-          // Emphasis follows the assessment layer; both roles remain readable.
-          .fromTo(
-            select(".assurance-future"),
-            { opacity: 0.65 },
-            { opacity: 1, duration: 0.4 },
-            0.35,
-          )
-          .fromTo(
-            select(".assurance-existing"),
-            { opacity: 1 },
-            { opacity: 0.65, duration: 0.4 },
-            0.35,
-          )
-          .fromTo(
-            select(".assurance-with"),
-            { opacity: 0.65 },
-            { opacity: 1, duration: 0.4 },
-            0.2,
-          )
-          .fromTo(
-            select(".assurance-progress"),
-            { scaleX: 0 },
-            { scaleX: 1, duration: 0.8 },
-            0.1,
-          )
-          .fromTo(
-            select(".role-detail"),
-            { y: 5 },
-            { y: 0, duration: 0.3 },
-            0.65,
+          .from(
+            select(".finding"),
+            { opacity: 0.25, duration: 0.45, stagger: 0.35 },
+            0.25,
           );
       },
       root,
     );
-    // A font swap may change the panel's height after the first layout.
-    void document.fonts.ready.then(() => {
-      if (mounted) ScrollTrigger.refresh();
-    });
-    return () => {
-      mounted = false;
-      media.revert();
-    };
+    return () => media.revert();
   }, []);
 
   return (
     <div className="assurance-sequence" ref={sequence}>
       <figure
-        className="assurance-figure"
+        className="compare"
         aria-label="Existing security delivers protection. RAIVAN independently evaluates the effectiveness of those same arrangements."
       >
-        <div className="assurance-stages" aria-hidden="true">
-          <span>Your existing security</span>
-          <span className="assurance-with">With RAIVAN</span>
-          <span className="assurance-track">
-            <span className="assurance-progress" />
-          </span>
-        </div>
-        <div className="assurance-layout grid items-center lg:grid-cols-[1.28fr_1fr]">
-          <div className="estate-visual relative">
-            <EstatePlan />
-            <ul className="assessment-key" aria-label="Independent assessment">
-              <li>Coverage</li>
-              <li>Coordination</li>
-              <li>Readiness</li>
-            </ul>
-            <div
-              className="security-elements flex justify-center gap-8"
-              aria-label="Existing arrangements"
-            >
-              <span>People</span>
-              <span>Systems</span>
-              <span>Procedures</span>
-            </div>
-          </div>
-          <div className="assurance-explanation">
-            <p className="assurance-statement">
-              <span className="assurance-existing">
-                Your existing security delivers protection.
-              </span>{" "}
-              <span className="assurance-future">
-                <strong>RAIVAN</strong> independently evaluates its
-                effectiveness.
-              </span>
+        <div className="compare-grid">
+          <section className="compare-panel compare-before">
+            <p className="compare-kicker">
+              <span>Existing security</span>
             </p>
-            <ul className="role-detail" aria-label="RAIVAN's role">
-              <li>Strategy</li>
-              <li>Oversight</li>
-              <li>Verification</li>
+            <h3 className="compare-statement">
+              Your existing security delivers protection.
+            </h3>
+            <div className="compare-visual">
+              <SitePlan />
+            </div>
+            <ul className="compare-key" aria-label="Existing arrangements">
+              <li>
+                <Glyph kind="people" />
+                People
+              </li>
+              <li>
+                <Glyph kind="systems" />
+                Systems
+              </li>
+              <li>
+                <Glyph kind="procedures" />
+                Procedures
+              </li>
             </ul>
+          </section>
+
+          <div className="compare-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M4 12h15m-6-6 6 6-6 6"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                fill="none"
+              />
+            </svg>
           </div>
+
+          <section className="compare-panel compare-after">
+            <p className="compare-kicker">
+              <span>With RAIVAN</span>
+            </p>
+            <h3 className="compare-statement">
+              <strong>RAIVAN</strong> independently evaluates its effectiveness.
+            </h3>
+            <div className="compare-visual">
+              <SitePlan assessed />
+            </div>
+            <ol className="compare-findings" aria-label="Independent assessment">
+              <li className="finding">
+                <span className="finding-n">1</span>
+                Assess how they work together
+              </li>
+              <li className="finding">
+                <span className="finding-n">2</span>
+                Identify what may be overlooked
+              </li>
+              <li className="finding">
+                <span className="finding-n">3</span>
+                Guide what needs to change
+              </li>
+            </ol>
+          </section>
         </div>
         <figcaption>
           Complementary responsibilities. One shared interest: yours.
