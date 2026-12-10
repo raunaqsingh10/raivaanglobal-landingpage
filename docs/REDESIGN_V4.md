@@ -79,3 +79,15 @@ no longer in the film (kept in `assets/film/stills` as alternates).
   drawn analysis only (12.8s), holding on the finished finding before fading out.
 - The shoulder title now illustrates "Special Forces experience. A culture of
   discretion." (`assets/firm-shoulder.jpg`, 4:5), replacing the hand-on-drawing image.
+
+## V4.8 Hero film: annotated plan and Section A
+
+- The drawing beat is now 18.6s (film 21.6s). After the finding is dimensioned, the plan
+  is annotated as an engineering sheet: camera tags, response rings from the gatehouse
+  (30/60/90 s), a patrol tracer, the finding callout ("Unobserved stretch, 44 m"), scale
+  bar, north point and a RAIVAN title block ("Sheet 1 of 4").
+- A detail bubble marks the gap; the view pushes in and the plan gives way to Section A:
+  the wall, the camera on its mast and the sightline over the wall, with the unseen zone
+  hatched in maroon and dimensioned ("3 m out, anything below 1.9 m is not seen").
+- The figures are illustrative and consistent with the drawing's own geometry. The
+  film's annotation text is not page copy, so it is outside the BRIEF.md copy check.

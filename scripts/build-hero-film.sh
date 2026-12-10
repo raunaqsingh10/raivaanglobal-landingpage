@@ -5,9 +5,12 @@
 #   1 the estate at dusk, from above                      the client's world
 #   2 closer: its security layout draws itself over the aerial, one gap appears in
 #     maroon, then the photograph falls away and the analysis continues as linework
-#     on black: coverage sweeps, survey ticks, a dimensioned finding
+#     on black: coverage sweeps, survey ticks, a dimensioned finding. The plan is then
+#     annotated (cameras, response rings, patrol, the finding, scale, title block), a
+#     detail bubble marks the gap, and the view pushes into Section A: the wall and the
+#     camera sightline that leaves it unseen
 #     (rendered from scripts/film/estate-drawing.html)
-# The film ends on the linework and fades out; the loop returns to the estate.
+# The film ends on the section and fades out; the loop returns to the estate.
 # (The Special Forces shoulder title now sits in the firm section of the page.)
 # Slow dissolves throughout; no dips to black, no flicker, a fine static grain.
 #
@@ -34,11 +37,11 @@ eq=$grade,format=yuv420p" -t "$dur" -c:v libx264 -crf 12 -preset fast "$TMP/$nam
 }
 
 shot s1 $S/aerial-wide.jpg 4.0 1.00 1.06 0.58 0.56 "brightness=0.02:$GRADE"
-node scripts/film/render-drawing.cjs "$TMP/s2.mp4" 9.8 $FPS
+node scripts/film/render-drawing.cjs "$TMP/s2.mp4" 18.6 $FPS
 
 # Join with slow dissolves, then the grade for the whole film: a light vignette,
 # gentle sharpening and a fine static grain.
-durs=(4.0 9.8)
+durs=(4.0 18.6)
 TD=1.0
 inputs=""; for i in 1 2; do inputs+=" -i $TMP/s$i.mp4"; done
 graph="[0]settb=AVTB,fps=$FPS,format=yuv420p[v0];[1]settb=AVTB,fps=$FPS,format=yuv420p[v1];"
