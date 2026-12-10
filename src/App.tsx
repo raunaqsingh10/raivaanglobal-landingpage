@@ -8,6 +8,11 @@ import Clients from "./components/Clients";
 import Firm from "./components/Firm";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Independence from "./components/Independence";
+import Situations from "./components/Situations";
+import Verify from "./components/Verify";
+import Receive from "./components/Receive";
+import Engage from "./components/Engage";
 import DetailDialog from "./components/DetailDialog";
 export default function App() {
   const [dialog, setDialog] = useState<DialogKind | null>(null);
@@ -27,8 +32,13 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Approach />
+        <Independence />
+        <Situations />
+        <Verify />
         <Methodology openDialog={setDialog} />
+        <Receive />
         <Clients openDialog={setDialog} />
+        <Engage />
         <Firm />
         <Contact openDialog={setDialog} />
       </main>

@@ -1,4 +1,5 @@
 import { copy, images } from "../content";
+import { firmRoles } from "../extended";
 import { Reveal } from "./UI";
 
 export default function Firm() {
@@ -27,6 +28,15 @@ export default function Firm() {
               <p key={text}>{text}</p>
             ))}
           </div>
+          <ul className="roles">
+            {firmRoles.roles.map((r) => (
+              <li key={r.name}>
+                <span className="role-name">{r.name}</span>
+                <span>{r.text}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="roles-note">{firmRoles.partners}</p>
           <div className="confidentiality">
             <h3>{copy.firm.confidentiality}</h3>
             <p>{copy.firm.note}</p>

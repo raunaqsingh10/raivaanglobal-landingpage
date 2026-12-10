@@ -143,3 +143,19 @@ Partner review asked for a real house rather than the abstract plan. Section 2 n
 3. No one watching: the cameras record but nobody monitors them live.
 
 Finding text is not BRIEF copy. On phones only the finding labels show on the drawing.
+
+## V4.12 More depth for a forwarded page
+
+Partners asked for more information, so the page can stand on its own when shared. Principle: light to scan, deep to read. New sections, all drawn from the Private Client Introduction V0.6 and Strategic Briefing V2, held as DRAFT copy in `src/extended.ts`:
+
+1. Independence: who looks after the complete picture (providers below, RAIVAN above), plus no equipment sales, no guard force, no vendor commissions.
+2. Situations: six private and six enterprise situations, each a short scene and one question, behind a Private / Enterprise tab.
+3. Verify: performance, not presence (four test areas) and the Detect, Assess, Respond, Protect chain.
+4. Methodology: 6 stages, 16 categories, 184 subcategories; one critical weakness line; indicative assessment timing.
+5. Receive: report, plan and tracker, 90-day retest.
+6. Engage: three models, what an annual partnership adds, 24/7 senior line.
+7. Firm: four roles and specialist partners.
+
+Left in the decks: the loss calculation, the full perspective pages, fees, phone number and insurance-claim language.
+
+Before launch: partners approve the wording, then it joins BRIEF.md under the copy check. Reconcile 4,174 (site, private deck) with 4,181 (enterprise deck). Validate the Special Forces role descriptions with the operational team.

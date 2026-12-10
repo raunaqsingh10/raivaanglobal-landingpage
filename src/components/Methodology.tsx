@@ -1,4 +1,5 @@
 import { copy, stages } from "../content";
+import { depth } from "../extended";
 import type { OpenDialog } from "../content";
 import { Reveal, TextLink, useReveal } from "./UI";
 
@@ -33,6 +34,40 @@ export default function Methodology({ openDialog }: { openDialog: OpenDialog }) 
           </ol>
         </div>
         <p className="method-note">{copy.methodology.note}</p>
+
+        <Reveal className="method-depth">
+          <dl className="depth-stats">
+            {depth.stats.map((s) => (
+              <div key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="depth-coverage">{depth.coverage}</p>
+        </Reveal>
+
+        <Reveal className="method-close">
+          <div className="weakness">
+            <p className="weakness-line">{depth.weakness}</p>
+            <p className="weakness-how">{depth.how}</p>
+          </div>
+          <div className="timing">
+            <h3>{depth.timingTitle}</h3>
+            <dl>
+              {depth.timing.map((t) => (
+                <div key={t.scope}>
+                  <dt>{t.scope}</dt>
+                  <dd>
+                    <span>{t.onSite}</span>
+                    <span>{t.briefing}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="timing-note">{depth.timingNote}</p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
