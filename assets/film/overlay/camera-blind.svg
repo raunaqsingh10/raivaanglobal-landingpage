@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000">
-  <!-- Finding: the stretch of wall behind the camera is outside its view. -->
-  <g stroke="#b8445b" fill="none">
-    <path d="M1262 780L1600 702" stroke-width="8"/>
-    <path d="M1256 756l12 48" stroke-width="3"/>
-  </g>
-</svg>

@@ -91,3 +91,27 @@ no longer in the film (kept in `assets/film/stills` as alternates).
   hatched in maroon and dimensioned ("3 m out, anything below 1.9 m is not seen").
 - The figures are illustrative and consistent with the drawing's own geometry. The
   film's annotation text is not page copy, so it is outside the BRIEF.md copy check.
+
+## V4.9 Hero film: threat and response, estate and enterprise
+
+- The film (27.2s) is now five scenes of real photographs with drawn linework, each
+  showing a threat met by security that works, with every step timed:
+  1. the estate and its approach road: an unregistered vehicle is flagged, the
+     gatehouse alerted (00:00, 00:04);
+  2. the close aerial: cameras swing to the approach, the gate is secured, the family
+     moves to the safe room, a response reaches the gate; the vehicle is held outside
+     (00:09–00:41);
+  3. the corridor to the safe room: family secured (00:50);
+  4. an enterprise campus: a breach on the east fence, site locked down, response
+     dispatched (00:03–00:20);
+  5. its service yard: dock doors locked, the intruder intercepted (01:10); the photo
+     falls away to a RAIVAN title block, "Response assessment · Measured under live test".
+- The timings read as measured results, which is what makes this assurance rather than
+  guarding. They are illustrative.
+- Scenes are pages in `scripts/film/` sharing `scene.js` (timeline conventions:
+  `data-in`, `data-out`, `data-draw`, `data-move`, `data-pulse`, `data-dim`) and
+  `scene.css`. `render-drawing.cjs <scene.html> <out> <seconds>` renders one scene.
+- New stills: estate-road, campus-a, campus-a-yard, corridor (plus campus-c as an
+  alternate), upscaled 2× from 1122×1402 originals. The old overlay PNGs and the
+  estate-drawing page are removed.
+- Encoding lowered for the longer film: 6.4 MB desktop MP4, 4.1 MB phone.

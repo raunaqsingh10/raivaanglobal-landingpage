@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Scene 4: the enterprise campus. The layout draws; a breach on the east fence is detected, the site locks down and a response is dispatched. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="scene.css"><style>text{font-size:22px} .time{font-size:18px}</style></head><body>
+<div id="stage">
+  <img id="photo" src="../../assets/film/stills/campus-a.jpg">
+  <svg width="1122" height="1402" viewBox="0 0 1122 1402">
+
+    <path id="breach" d="M1160 664L1052 580L1004 524" fill="none"/>
+    <path id="dispatch" d="M126 1070H960C1030 1070 1050 1040 1050 980V700" fill="none"/>
+    <path class="w" stroke-width="2.2" pathLength="1" d="M240 1100H370V1178H1060L1112 1095L1025 98L90 150V1190" data-draw="0.3 1.6"/>
+    <g class="q" stroke-width="2">
+      <path pathLength="1" d="M155 215H270V165H825V440H200V355H155Z" data-draw="0.6 1.6"/>
+      <path pathLength="1" d="M830 245H958V340H830Z" data-draw="0.9 1.6"/>
+      <path pathLength="1" d="M660 465H940V700H995V945H625V720H660Z" data-draw="0.8 1.7"/>
+      <path pathLength="1" d="M22 1008H125V1145H22Z" data-draw="0.9 1.5"/>
+    </g>
+    <path class="q" stroke-width="2.5" stroke-dasharray="6 6" d="M140 1098H240" data-in="1.2 1.5" data-out="3.0 3.2"/>
+    <g class="threat" data-dim="6.0 6.4"><path class="m" stroke-width="2.5" pathLength="1" d="M1160 664L1052 580L1004 524" data-draw="1.4 6.4"/></g>
+    <g class="threat"><g data-move="#breach 1.4 6.4"><circle class="m" r="16" stroke-width="2"/><rect class="mf" x="-6" y="-6" width="12" height="12"/></g></g>
+    <circle class="ring" cx="1052" cy="580" stroke-width="2" data-pulse="2.5 120"/>
+    <circle class="ring" cx="1052" cy="580" stroke-width="1.5" data-pulse="2.85 120"/>
+    <path class="m threat" stroke-width="5" d="M1058 640L1046 520" data-in="2.5 2.8"/>
+    <g class="threat"><text class="l" x="1000" y="452" text-anchor="end" data-in="2.6 3.05">Fence breach, east side</text></g>
+    <text class="time" x="1000" y="480" text-anchor="end" data-in="2.75 3.2">00:03</text>
+    <path class="w" stroke-width="4" pathLength="1" d="M140 1098H240" data-draw="3.0 3.3"/>
+    <g data-in="3.2 3.5"><g transform="translate(190 1064) scale(1.0)"><path class="w" stroke-width="2.5" d="M-6 -1v-5a6 6 0 0 1 12 0v5"/><rect x="-10" y="-1" width="20" height="15" rx="2" fill="#f4f2ec"/></g></g><g data-in="3.35 3.65"><g transform="translate(500 452) scale(1.0)"><path class="w" stroke-width="2.5" d="M-6 -1v-5a6 6 0 0 1 12 0v5"/><rect x="-10" y="-1" width="20" height="15" rx="2" fill="#f4f2ec"/></g></g><g data-in="3.5 3.8"><g transform="translate(893 364) scale(1.0)"><path class="w" stroke-width="2.5" d="M-6 -1v-5a6 6 0 0 1 12 0v5"/><rect x="-10" y="-1" width="20" height="15" rx="2" fill="#f4f2ec"/></g></g><g data-in="3.65 3.95"><g transform="translate(790 966) scale(1.0)"><path class="w" stroke-width="2.5" d="M-6 -1v-5a6 6 0 0 1 12 0v5"/><rect x="-10" y="-1" width="20" height="15" rx="2" fill="#f4f2ec"/></g></g>
+    <text class="l" x="560" y="540" text-anchor="start" data-in="3.4 3.85">Site locked down</text><text class="time" x="560" y="568" text-anchor="start" data-in="3.55 4.0">00:12</text>
+    <path class="w" stroke-width="2.5" stroke-dasharray="2 9" d="M126 1070H960C1030 1070 1050 1040 1050 980V700" data-in="4.0 4.3"/>
+    <g data-move="#dispatch 4.0 6.5"><circle r="9" fill="#f4f2ec"/></g>
+    <text class="l" x="430" y="1040" text-anchor="start" data-in="4.3 4.75">Response dispatched</text><text class="time" x="430" y="1068" text-anchor="start" data-in="4.45 4.9">00:20</text>
+  </svg>
+</div>
+<script src="scene.js"></script>
+<script>
+scene({ w: 1122, h: 1402, zoom: [1, 1.05], focus: [0.6, 0.5], dur: 6.5, photo: () => 0.9 });
+</script>
+</body></html>

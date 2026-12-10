@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Scene 1: the estate and its approach road. An unregistered vehicle is flagged and the gatehouse alerted. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="scene.css"><style>text{font-size:22px} .time{font-size:18px} #photo{filter:brightness(1.4) contrast(1.08) saturate(.78)}</style></head><body>
+<div id="stage">
+  <img id="photo" src="../../assets/film/stills/estate-road.jpg">
+  <svg width="1122" height="1402" viewBox="0 0 1122 1402">
+
+    <path id="road" d="M1066 1402C1012 1318 962 1222 928 1142C908 1096 884 1072 850 1060C800 1046 760 1040 696 1030" fill="none"/>
+    <path class="q" stroke-width="2" pathLength="1" d="M318 958H606M746 958H784V650" data-draw="0.5 1.6"/>
+    <path class="q" stroke-width="2" pathLength="1" d="M672 838H774V918H672Z" data-draw="0.8 1.6"/>
+    <path class="q" stroke-width="2" stroke-dasharray="6 7" d="M608 990H745" data-in="1.2 1.6"/>
+    <g class="threat"><path class="m" stroke-width="2.5" pathLength="1" d="M1066 1402C1012 1318 962 1222 928 1142C908 1096 884 1072 850 1060C800 1046 760 1040 696 1030" data-draw="1.0 5.0"/></g>
+    <g class="threat"><g data-move="#road 1.0 5.0"><circle class="m" r="16" stroke-width="2"/><rect class="mf" x="-6" y="-6" width="12" height="12"/></g></g>
+    <g class="threat"><text class="l" x="900" y="1112" text-anchor="end" data-in="1.8 2.25">Vehicle, unregistered</text></g>
+    <text class="time" x="900" y="1140" text-anchor="end" data-in="1.95 2.4">Flagged at 200 m · 00:00</text>
+    <circle class="ring" cx="723" cy="878" stroke-width="2" data-pulse="2.6 110"/>
+    <circle class="ring" cx="723" cy="878" stroke-width="1.5" data-pulse="2.95 110"/>
+    <text class="l" x="806" y="872" text-anchor="start" data-in="2.8 3.25">Gatehouse alerted</text><text class="time" x="806" y="900" text-anchor="start" data-in="2.95 3.4">00:04</text>
+  </svg>
+</div>
+<script src="scene.js"></script>
+<script>
+scene({ w: 1122, h: 1402, zoom: [1, 1.1], focus: [0.62, 0.68], dur: 5.0 });
+</script>
+</body></html>
