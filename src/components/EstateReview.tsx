@@ -24,14 +24,7 @@ const cone = ([x, y, dir, r, spread]: Camera) => {
   const b = rad(dir + spread / 2);
   return `M${x} ${y}L${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}A${r} ${r} 0 0 1 ${(x + r * Math.cos(b)).toFixed(1)} ${(y + r * Math.sin(b)).toFixed(1)}Z`;
 };
-const trees: [number, number, number][] = [
-  [96, 200, 20], [128, 246, 16], [92, 300, 22], [132, 352, 14], [270, 470, 18],
-  [300, 520, 13], [700, 520, 16], [650, 486, 12], [770, 300, 18], [826, 330, 22],
-  [890, 290, 15], [888, 390, 18], [800, 380, 13], [260, 92, 16], [300, 120, 12],
-  [430, 90, 14], [900, 120, 16], [740, 110, 12], [200, 300, 12],
-];
-
-/** The estate: ground, buildings and grounds, with no security shown. */
+/** The estate, reduced to what the story needs: walls, gates and buildings. */
 function Plan() {
   return (
     <g className="plan">
@@ -39,18 +32,12 @@ function Plan() {
       <rect className="p-road" x="0" y="584" width="1000" height="56" />
       <path className="p-roadline" d="M0 612H1000" />
       <rect className="p-ground" x="60" y="50" width="880" height="510" />
-      {trees.map(([x, y, r]) => (
-        <circle key={`${x}-${y}`} className="p-tree" cx={x} cy={y} r={r} />
-      ))}
       {/* Drive and forecourt */}
       <path className="p-paving" d="M478 560V462A44 44 0 0 1 456 424A44 44 0 1 1 544 424A44 44 0 0 1 522 462V560Z" />
       <circle className="p-planting" cx="500" cy="420" r="16" />
       {/* Buildings */}
       <path className="p-building" d="M330 170H670V330H560V384H440V330H330Z" />
-      <path className="p-interior" d="M450 170V330M560 170V330M330 250H450M560 250H670M440 330H560" />
-      <rect className="p-building" x="92" y="402" width="148" height="96" />
       <rect className="p-building" x="546" y="500" width="56" height="44" />
-      <rect className="p-pool" x="720" y="196" width="150" height="58" rx="2" />
       {/* Boundary wall, main gate (south) and service gate (north) */}
       <path className="p-wall" d="M470 560H60V50H800M840 50H940V560H530" />
       <path className="p-gate" d="M470 560l18-14M530 560l-18-14M800 50l14 16" />
@@ -79,7 +66,7 @@ function Security() {
   );
 }
 
-/** RAIVAN's review: three findings, drawn bright over the dimmed estate. */
+/** RAIVAN's review: three findings, drawn over the same estate and security. */
 function Review() {
   return (
     <g className="review">
@@ -88,12 +75,12 @@ function Review() {
           <path d="M0 0V8" />
         </pattern>
       </defs>
-      {/* 1 Coverage: unobserved stretch of the north wall, by the service gate */}
+      {/* 1 Blind spot: a stretch of the north wall that no camera sees */}
       <rect className="f-zone" x="500" y="54" width="436" height="58" />
-      {/* 2 Coordination: gatehouse to control room */}
+      {/* 2 Broken link: gatehouse to control room */}
       <path className="f-line f-dashed" d="M574 500V470H368V312" />
       <path className="f-break" d="M358 384l20 10M358 396l20 10" />
-      {/* 3 Readiness: guard post to the service gate */}
+      {/* 3 Slow response: guard post to the service gate */}
       <path className="f-line" d="M126 126H820V58" />
       <path className="f-line" d="M811 70l9-14 9 14" />
       {[200, 280, 360, 440, 520, 600, 680, 760].map((x) => (
@@ -119,25 +106,21 @@ type Place = {
 };
 
 const places: Place[] = [
-  { label: "Service lane", x: 4, y: 2.6, landscapeOnly: true },
   { label: "Service gate", x: 82, y: 2.6, center: true, up: { left: 84, top: 86.5, center: true } },
   { label: "Main residence", x: 50, y: 39, center: true, strong: true },
   { label: "Guard post", x: 11.5, y: 23.4, center: true, up: { left: 70, top: 11.5, center: true } },
   { label: "Gatehouse", x: 61.5, y: 81.6 },
-  { label: "Staff quarters", x: 16.6, y: 70, center: true },
-  { label: "Pool", x: 79.5, y: 35.3, center: true },
   { label: "Control room", x: 39, y: 46.6 },
   { label: "Main gate", x: 50, y: 95.5, center: true, up: { left: 2, top: 44 } },
-  { label: "Road", x: 4, y: 95.5, landscapeOnly: true },
 ];
 
 // Positions are percentages of the landscape plan. On phones the plan is drawn
 // upright (turned a quarter clockwise), so a point at (x%, y%) moves to
 // (100 - y%, x%); `flip` puts the label on the left of its number there.
 const findings = [
-  { n: 1, label: "Coverage", note: "Unobserved stretch of the perimeter", x: 54, y: 13, flip: true },
-  { n: 2, label: "Coordination", note: "Gatehouse to control room", x: 43.6, y: 73.4 },
-  { n: 3, label: "Readiness", note: "Response to the service gate", x: 22, y: 19.7, flip: true },
+  { n: 1, label: "Blind spot", note: "Part of the north wall is outside every camera.", x: 54, y: 13, flip: true },
+  { n: 2, label: "Broken link", note: "Gatehouse alerts do not reliably reach the control room.", x: 43.6, y: 73.4 },
+  { n: 3, label: "Slow response", note: "The guard post is too far from the service gate.", x: 22, y: 19.7, flip: true },
 ];
 
 const at = (x: number, y: number, upright: boolean) =>
@@ -214,7 +197,7 @@ export default function EstateReview() {
       >
         <figure
           className="review-figure"
-          aria-label="An estate and its existing security: cameras, guard posts, a patrol route and a control room. Under RAIVAN's independent review, the same arrangements show an unobserved stretch of wall, the link between gatehouse and control room, and the response route to the service gate."
+          aria-label="An estate and its existing security: cameras, guard posts, a patrol route and a control room. Under RAIVAN's independent review, the same arrangements show a blind spot on the north wall, a broken link between gatehouse and control room, and a slow response from the guard post to the service gate."
         >
           <div className={`review-canvas ${upright ? "is-upright" : ""}`}>
             <svg className="layer layer-existing" viewBox={viewBox} aria-hidden="true">
@@ -240,10 +223,7 @@ export default function EstateReview() {
                   style={at(f.x, f.y, upright)}
                 >
                   <b>{f.n}</b>
-                  <span>
-                    {f.label}
-                    <small>{f.note}</small>
-                  </span>
+                  <span>{f.label}</span>
                 </span>
               ))}
             </div>
@@ -285,6 +265,17 @@ export default function EstateReview() {
               <strong>RAIVAN</strong> independently evaluates its effectiveness.
             </p>
             <p className="state-list">Strategy · Oversight · Verification</p>
+            <ol className="finding-list" aria-label="What the review finds">
+              {findings.map((f) => (
+                <li key={f.n}>
+                  <b>{f.n}</b>
+                  <span>
+                    {f.label}
+                    <small>{f.note}</small>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
           <p className="review-caption">
             Complementary responsibilities. One shared interest: yours.

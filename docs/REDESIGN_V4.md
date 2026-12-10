@@ -115,3 +115,21 @@ no longer in the film (kept in `assets/film/stills` as alternates).
   alternate), upscaled 2× from 1122×1402 originals. The old overlay PNGs and the
   estate-drawing page are removed.
 - Encoding lowered for the longer film: 6.4 MB desktop MP4, 4.1 MB phone.
+
+## V4.10 Final pass before production
+
+- **Surface.** A fine static grain (`body::after`, SVG noise at 7.5%) over the whole page,
+  matching the film's grain, so the dark fields read as a printed surface. No gradients,
+  no vignettes.
+- **Estate review, for clarity.** The plan is reduced to walls, gates and buildings (no
+  trees, pool, staff quarters or interior lines; six place names instead of ten). Under
+  review the existing security stays visible at half strength, cameras included, so the
+  findings read in context: the blind spot visibly sits between camera fields. Findings
+  are named in plain words (Blind spot, Broken link, Slow response) on the drawing, with
+  a one-line explanation in a numbered list beside it (desktop).
+- **Methodology.** The 120-tick ruler is replaced by the six stages as a sequence: a line
+  drawn through six nodes, each stage with its one-line description. Phones run it
+  vertically.
+- **Fixes.** The slider's "With RAIVAN" tag no longer widens the page on phones; the
+  Special Forces text is centred against the image instead of leaving a gap; the
+  enterprise photograph is regraded into the page's evening palette.
