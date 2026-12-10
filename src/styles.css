@@ -460,14 +460,14 @@ h3 {
 
 /* Drawing: existing security */
 .cones path {
-  fill: #e9e6df1c;
-  stroke: #e9e6df40;
+  fill: #e9e6df26;
+  stroke: #e9e6df59;
 }
-.patrol {
+.feed {
   fill: none;
-  stroke: #e9e6df8c;
-  stroke-width: 1.2;
-  stroke-dasharray: 3 6;
+  stroke: #e9e6df73;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
 }
 .cam {
   fill: var(--bright);
@@ -498,6 +498,7 @@ h3 {
   stroke: var(--maroon-line);
   stroke-width: 1.2;
 }
+.f-zone.is-soft { fill-opacity: 0.55; }
 .f-line {
   fill: none;
   stroke: var(--bright);
@@ -589,8 +590,7 @@ h3 {
 }
 .lg-cam { width: 16px; height: 12px; background: radial-gradient(circle at 3px 6px, var(--bright) 2.5px, transparent 3px), linear-gradient(90deg, #e9e6df33, #e9e6df0a); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
 .lg-post { width: 9px; height: 9px; background: var(--bright); }
-.lg-route { width: 18px; border-top: 1px dashed #e9e6df99; }
-.lg-control { width: 10px; height: 10px; border: 1px solid var(--bright); background: radial-gradient(var(--bright) 30%, transparent 34%); }
+.lg-route { width: 18px; border-top: 1px dotted #e9e6dfb3; }
 
 .review-text {
   display: grid;

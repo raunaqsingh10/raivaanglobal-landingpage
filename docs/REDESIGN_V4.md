@@ -133,3 +133,13 @@ no longer in the film (kept in `assets/film/stills` as alternates).
 - **Fixes.** The slider's "With RAIVAN" tag no longer widens the page on phones; the
   Special Forces text is centred against the image instead of leaving a gap; the
   enterprise photograph is regraded into the page's evening palette.
+
+## V4.11 Section 2 on a real residence
+
+Partner review asked for a real house rather than the abstract plan. Section 2 now draws over a top-down photograph of a city residence (`assets/estate-review.webp`, 1122 × 1402, partner-generated), not the hero's estate. Before: cameras on the gate, front garden, courtyard and service passage, each feeding a recorder in the guard post. After, three findings chosen to feel consequential rather than technical:
+
+1. Open roofline: neighbouring roofs step onto an unwatched terrace that leads to the bedrooms.
+2. Unchecked access: staff and vendors use the service passage unlogged and out of camera view.
+3. No one watching: the cameras record but nobody monitors them live.
+
+Finding text is not BRIEF copy. On phones only the finding labels show on the drawing.

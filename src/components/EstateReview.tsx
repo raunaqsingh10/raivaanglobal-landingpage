@@ -3,27 +3,28 @@ import estate from "../../assets/estate-review.webp";
 import estateSmall from "../../assets/estate-review-small.webp";
 
 /*
- * Fig. — the estate from the hero film, seen twice. Left of the divider: the
- * client's existing security, drawn over the photograph. Right of it: the same
- * arrangements under RAIVAN's independent review, with three findings on real
+ * Fig. — a private city residence from above, seen twice. Left of the divider:
+ * the client's existing security, drawn over the photograph. Right of it: the
+ * same house under RAIVAN's independent review, with three findings on real
  * places. Scrolling moves the divider across. A schematic over a concept image,
  * never a purported client assessment.
  *
- * Drawing coordinates are pixels of the photograph (1600 × 2000), the same
- * geometry as scripts/film/estate-response.html.
+ * Drawing coordinates are pixels of the photograph (1122 × 1402).
  */
 
-const W = 1600;
-const H = 2000;
+const W = 1122;
+const H = 1402;
 
 type Camera = [x: number, y: number, dir: number, spread: number, range: number];
-// The east wall between y 520 and 960 lies outside every field: finding 1.
+// Every camera faces the street, the gate or the garden. None sees the roof,
+// and the one up the service passage stops halfway: findings 1 and 2.
 const cameras: Camera[] = [
-  [1392, 1330, -118, 34, 470],
-  [1172, 1010, -135, 31, 470],
-  [640, 410, 86, 57, 420],
-  [985, 1352, 100, 50, 300],
+  [722, 1062, 118, 62, 150],
+  [852, 1060, -91, 22, 290],
+  [610, 712, 96, 78, 230],
+  [192, 1064, -9, 24, 400],
 ];
+const POST = { x: 884, y: 1106 };
 const rad = (d: number) => (d * Math.PI) / 180;
 const cone = ([x, y, dir, spread, r]: Camera) => {
   const a = rad(dir - spread / 2);
@@ -31,12 +32,12 @@ const cone = ([x, y, dir, spread, r]: Camera) => {
   return `M${x} ${y}L${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}A${r} ${r} 0 0 1 ${(x + r * Math.cos(b)).toFixed(1)} ${(y + r * Math.sin(b)).toFixed(1)}Z`;
 };
 
-/** The boundary: wall, gate pillars and the main gate. */
+/** The boundary: plot wall and the main gate. */
 function Boundary() {
   return (
     <g className="plan">
-      <path className="p-wall" d="M0 1402H940M1440 1402H1548V488" />
-      <path className="p-gate" d="M940 1340V1560H1030V1340ZM1345 1340V1560H1440V1340Z" />
+      <path className="p-wall" d="M716 1076H180V172H930V1076H854" />
+      <path className="p-gate" d="M704 1064h12v24h-12zM854 1064h12v24h-12z" />
     </g>
   );
 }
@@ -50,39 +51,49 @@ function Security() {
           <path key={`${c[0]}-${c[1]}`} d={cone(c)} />
         ))}
       </g>
-      <path className="patrol" d="M1185 1330C1080 1180 960 1030 860 900C760 770 640 640 560 520C520 470 560 420 650 410" />
+      {/* Every camera feeds the recorder in the guard post. */}
+      <path className="feed" d={cameras.map(([x, y]) => `M${x} ${y}L${POST.x} ${POST.y}`).join("")} />
       {cameras.map(([x, y]) => (
-        <circle key={`${x}-${y}`} className="cam" cx={x} cy={y} r="12" />
+        <circle key={`${x}-${y}`} className="cam" cx={x} cy={y} r="9" />
       ))}
-      <rect className="post" x="1318" y="1118" width="44" height="44" />
-      <rect className="control" x="556" y="306" width="48" height="48" />
-      <circle className="control-dot" cx="580" cy="330" r="9" />
+      <rect className="post" x={POST.x - 15} y={POST.y - 15} width="30" height="30" />
     </g>
   );
 }
 
-/** RAIVAN's review: three findings on the same estate. */
+/** An open arrowhead whose tip is at (x, y), pointing along deg. */
+const arrow = (x: number, y: number, deg: number) => {
+  const a = rad(deg + 150);
+  const b = rad(deg - 150);
+  const l = 18;
+  return `M${(x + l * Math.cos(a)).toFixed(1)} ${(y + l * Math.sin(a)).toFixed(1)}L${x} ${y}L${(x + l * Math.cos(b)).toFixed(1)} ${(y + l * Math.sin(b)).toFixed(1)}`;
+};
+
+/** RAIVAN's review: three findings on the same house. */
 function Review() {
   return (
     <g className="review">
       <defs>
-        <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <path d="M0 0V22" />
+        <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0V16" />
         </pattern>
       </defs>
-      {/* 1 Blind spot: a stretch of the east wall that no camera sees */}
-      <rect className="f-zone" x="1462" y="520" width="86" height="440" />
-      {/* 2 Broken link: gatehouse to the control room in the house */}
-      <path className="f-line f-dashed" d="M1230 1000V700H580V354" />
-      <path className="f-break" d="M912 676l22 22M940 676l22 22" />
-      {/* 3 Slow response: the long run from the gatehouse to that stretch */}
-      <path className="f-line" d="M1408 1000V560H1440" />
-      <path className="f-line" d="M1424 544l18 16-18 16" />
-      {[920, 840, 760, 680, 600].map((y) => (
-        <path key={y} className="f-tick" d={`M1396 ${y}h24`} />
-      ))}
-      <circle className="f-node" cx="1340" cy="1140" r="16" />
-      <circle className="f-node" cx="580" cy="330" r="16" />
+      {/* 1 Open roofline: neighbouring roofs step straight onto an unwatched terrace */}
+      <path className="f-zone is-soft" d="M405 250H885V580H405Z" />
+      <path className="f-line f-dashed" d="M70 330H386" />
+      <path className="f-line" d={arrow(392, 330, 0)} />
+      <path className="f-line f-dashed" d="M370 96L436 222" />
+      <path className="f-line" d={arrow(439, 228, 62)} />
+      <path className="f-line f-dashed" d="M1070 380H904" />
+      <path className="f-line" d={arrow(898, 380, 180)} />
+      <circle className="f-node" cx="820" cy="200" r="12" />
+      {/* 2 Unchecked access: the service passage, beyond the camera's reach */}
+      <path className="f-zone" d="M890 300H930V768H890Z" />
+      <path className="f-line f-dashed" d="M884 1090V1040Q910 1040 910 1010V318H872" />
+      <path className="f-line" d={arrow(866, 318, 180)} />
+      {/* 3 No one watching: every feed ends at a recorder nobody monitors live */}
+      <circle className="f-node" cx={POST.x} cy={POST.y} r="22" />
+      <path className="f-break" d={`M${POST.x - 15} ${POST.y + 15}L${POST.x + 15} ${POST.y - 15}`} />
     </g>
   );
 }
@@ -90,16 +101,36 @@ function Review() {
 const pct = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
 
 const places = [
-  { label: "Main residence", x: 640, y: 236, strong: true },
-  { label: "Control room", x: 580, y: 398 },
-  { label: "Gatehouse", x: 1340, y: 1236 },
-  { label: "Main gate", x: 1188, y: 1620 },
+  { label: "Residence", x: 520, y: 300, strong: true },
+  { label: "Courtyard", x: 552, y: 890 },
+  { label: "Neighbour", x: 78, y: 470 },
+  { label: "Main gate", x: 785, y: 1186 },
 ];
 
 const findings = [
-  { n: 1, label: "Blind spot", note: "A stretch of the east wall is outside every camera.", x: 1505, y: 900, flip: true },
-  { n: 2, label: "Broken link", note: "Gatehouse alerts do not reliably reach the control room.", x: 760, y: 700 },
-  { n: 3, label: "Slow response", note: "That stretch is the furthest run from the gatehouse.", x: 1408, y: 640, flip: true },
+  {
+    n: 1,
+    label: "Open roofline",
+    note: "Three neighbouring roofs step onto your terrace. No camera, no alarm, and the stair leads down to the bedrooms.",
+    x: 640,
+    y: 440,
+  },
+  {
+    n: 2,
+    label: "Unchecked access",
+    note: "Staff and daily vendors use the service passage unlogged, out of camera view, into the house.",
+    x: 910,
+    y: 712,
+    flip: true,
+  },
+  {
+    n: 3,
+    label: "No one watching",
+    note: "Every camera records. No one monitors them live. A break-in at 2 a.m. is found at breakfast.",
+    x: 862,
+    y: 1106,
+    flip: true,
+  },
 ];
 
 export default function EstateReview() {
@@ -153,11 +184,11 @@ export default function EstateReview() {
     <img
       className="review-photo"
       src={estate}
-      srcSet={`${estateSmall} 720w, ${estate} 1200w`}
+      srcSet={`${estateSmall} 720w, ${estate} 1122w`}
       sizes="(max-width: 767px) 92vw, 44vw"
       alt=""
-      width={1200}
-      height={1500}
+      width={1122}
+      height={1402}
       loading="lazy"
       decoding="async"
     />
@@ -168,7 +199,7 @@ export default function EstateReview() {
       <div ref={stage} className={`review-stage shell ${reviewed ? "is-reviewed" : ""}`}>
         <figure
           className="review-figure"
-          aria-label="A private estate from above, with its existing security drawn on: cameras and their fields of view, a guard post in the gatehouse, a patrol route along the drive and a control room in the house. Under RAIVAN's independent review, the same estate shows a stretch of the east wall that no camera sees, alerts from the gatehouse that do not reliably reach the control room, and a slow response to that stretch of wall."
+          aria-label="A private city residence from above, with its existing security drawn on: cameras on the gate, the front garden, the courtyard and the service passage, each feeding a recorder in the guard post at the gate. Under RAIVAN's independent review, the same house shows three findings: neighbouring roofs that step onto an unwatched roof terrace, a service passage that staff and vendors use unlogged and out of camera view, and cameras that record but that no one monitors live."
         >
           <div className="review-canvas">
             <div className="layer layer-existing" aria-hidden="true">
@@ -208,9 +239,8 @@ export default function EstateReview() {
           </div>
           <ul className="review-legend" aria-label="Existing arrangements shown">
             <li><i className="lg-cam" />Cameras and field of view</li>
+            <li><i className="lg-route" />Feed to recorder</li>
             <li><i className="lg-post" />Guard post</li>
-            <li><i className="lg-route" />Patrol route</li>
-            <li><i className="lg-control" />Control room</li>
           </ul>
         </figure>
 
