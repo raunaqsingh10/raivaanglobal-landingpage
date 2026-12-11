@@ -312,6 +312,32 @@ h3 {
   object-fit: cover;
   display: block;
 }
+/* No native start button over the poster where a browser withholds autoplay. */
+.hero-film video::-webkit-media-controls,
+.hero-film video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+.film-toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 32px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: #0a0a0980;
+  color: var(--paper);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease);
+}
+.film-toggle:hover,
+.film-toggle:focus-visible { opacity: 1; }
+.film-toggle:focus-visible { outline: 1px solid var(--paper); outline-offset: 3px; }
 .hero-film::after {
   content: "";
   position: absolute;
@@ -1456,6 +1482,8 @@ h3 {
       linear-gradient(180deg, #0a0a09cc 0%, transparent 22%);
   }
   .hero-copy { padding-top: 0; padding-bottom: 72px; }
+  /* The film's foot sits under the headline: keep the control near its top. */
+  .film-toggle { top: 84px; bottom: auto; }
 
   .approach-intro,
   .method-top,
